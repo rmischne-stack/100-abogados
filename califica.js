@@ -36,7 +36,8 @@ function igual(a, b){
   if(a === b) return true;
   const L = Math.min(a.length, b.length);
   // misma raíz: "trapear" / "trapeando", "cantarle" / "cantando"
-  if(L >= 5 && a.length >= 6 && b.length >= 6 && a.slice(0, 5) === b.slice(0, 5)) return true;
+  if(L >= 6 && a.slice(0, 5) === b.slice(0, 5)) return true;
+  if(L >= 5 && a.slice(0, 4) === b.slice(0, 4) && L - 4 <= 1) return true;   // "anoto" / "anotar"
   if(L >= 8) return lev(a, b) <= 2;
   if(L >= 5) return lev(a, b) <= 1;
   return false;

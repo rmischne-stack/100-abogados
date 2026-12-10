@@ -1,18 +1,24 @@
 // =====================================================================
 //  BANCO DE PREGUNTAS ✏️  (100 Abogados Dijeron · Edición Navideña MMI)
 //
+//  Casi todas son preguntas que salieron en el programa real "100 Mexicanos
+//  Dijeron" (Televisa con Marco Antonio Regil y El Vítor, y TV Azteca con el
+//  Capi Pérez), sacadas de transcripciones de capítulos y cortes del programa.
+//  Cuando el programa no dijo los puntos, los puntos son estimados.
+//  Las de Navidad (al principio) son de la casa.
+//
 //  Cada respuesta va así:
 //     ["Lo que sale en pantalla", puntos, "otras formas de decirlo|otra|otra"]
-//  Lo de las "otras formas" sirve para que el juego califique solo lo que
-//  escriben los jugadores (no importan mayúsculas, acentos ni plurales).
 //  Máximo 8 respuestas por pregunta. No borres comas ni corchetes [ ].
-//
-//  Las encuestas son inventadas al estilo del programa (no son del programa).
 // =====================================================================
 
 window.JUEGO = {
   titulo: "100 Abogados Dijeron · Edición Navideña MMI",
-  equipos: ["Los Litigantes", "Los Notarios"],
+
+  // Segundos del cronómetro
+  segundosCronometro: 30,
+
+  equipos: ["Los Litigantes","Los Notarios"],
 
   preguntas: [
     { p: "Menciona algo que nunca falta en una posada", r: [
@@ -23,49 +29,6 @@ window.JUEGO = {
       ["Aguinaldos (bolsitas de dulces)", 6, "aguinaldo|bolsitas|dulces|colacion|bolsita de dulces"],
       ["Velitas / luces de bengala", 5, "velas|velitas|bengalas|luces de bengala|chispitas"],
     ]},
-    { p: "Menciona una excusa para llegar tarde al trabajo", r: [
-      ["El tráfico", 35, "trafico|trafico|embotellamiento|estaba atascado|periferico|viaducto"],
-      ["El Metro", 18, "metro|transporte|metrobus|micro|camion|pesero|el transporte publico"],
-      ["No sonó la alarma", 14, "alarma|despertador|me quede dormido|me dormi|me quede dormida|me pegaron las sabanas"],
-      ["Una marcha", 10, "marcha|manifestacion|plantón|planton|bloqueo"],
-      ["La lluvia", 8, "lluvia|llovio|inundacion|encharcamiento|aguacero"],
-      ["Los niños / la escuela", 6, "niños|hijos|llevar a los niños|escuela|dejar a los niños"],
-      ["Se ponchó la llanta", 4, "llanta|ponchadura|se ponchó|ponchada|se descompuso el coche|el coche"],
-    ]},
-    { p: "Algo que haces en cuanto llegas a la oficina", r: [
-      ["Servirse café", 32, "cafe|cafecito|tomar cafe|prepararse un cafe"],
-      ["Checar entrada", 18, "checar|checador|registrarse|poner la huella|huella|marcar entrada"],
-      ["Prender la compu", 15, "computadora|compu|prender la computadora|encender|laptop|pc"],
-      ["Desayunar", 13, "desayuno|almorzar|torta|tamal|guajolota|comer"],
-      ["Saludar", 10, "saludar a todos|dar los buenos dias|buenos dias|saluda"],
-      ["Revisar el correo", 7, "correo|mail|email|correos|bandeja"],
-    ]},
-    { p: "Algo que siempre dice un abogado", r: [
-      ["\"Depende\"", 33, "depende|todo depende"],
-      ["\"Con fundamento en…\"", 18, "con fundamento|fundamento|articulo|segun el articulo|la ley"],
-      ["\"Lo checo y te digo\"", 14, "lo checo|lo reviso y te digo|te aviso|dejame checarlo|lo vemos|lo veo"],
-      ["\"Hay que revisar el contrato\"", 11, "contrato|revisar|lo reviso|dejame revisarlo"],
-      ["\"Son mis honorarios\"", 9, "honorarios|cobro|cuesta|mis honorarios"],
-      ["\"Sin perjuicio de…\"", 7, "sin perjuicio|perjuicio|en su caso|a mayor abundamiento"],
-    ]},
-    { p: "Menciona algo que se pide en una taquería", r: [
-      ["Pastor", 40, "al pastor|tacos al pastor|pastorcito"],
-      ["Suadero", 18, "suaderito"],
-      ["Bistec", 12, "bistek|bisteck|res"],
-      ["Campechano", 10, "campechanos"],
-      ["Gringa", 8, "gringas|quesadilla de pastor"],
-      ["Longaniza", 5, "chorizo|longanisa"],
-      ["Refresco", 4, "refresco|coca|coca cola|agua de horchata|agua|jamaica"],
-    ]},
-    { p: "Algo que hay en el escritorio de un abogado", r: [
-      ["Expedientes / papeles", 30, "papeles|expediente|documentos|carpetas|hojas|archivo"],
-      ["Códigos / leyes", 20, "codigo|leyes|libros|constitucion|codigo civil"],
-      ["Computadora", 15, "compu|laptop|pc|monitor"],
-      ["Café", 12, "taza|taza de cafe|cafecito"],
-      ["Sellos", 8, "sello|cojin|tinta"],
-      ["Plumas", 7, "pluma|lapiceros|boligrafo|lapiz"],
-      ["Foto familiar", 4, "foto|fotografia|retrato|foto de la familia"],
-    ]},
     { p: "Menciona algo que no puede faltar en la cena de Navidad", r: [
       ["Pavo", 30, "guajolote|pavito"],
       ["Bacalao", 20, "bacalao a la vizcaina"],
@@ -74,15 +37,6 @@ window.JUEGO = {
       ["Ensalada de manzana", 8, "ensalada|ensalada navideña"],
       ["Ponche", 6, "ponche de frutas"],
       ["Sidra / vino", 4, "sidra|vino|champaña|brindis"],
-    ]},
-    { p: "Menciona un trámite de gobierno que todos odian", r: [
-      ["SAT / declaración", 30, "sat|declaracion|impuestos|hacienda|factura"],
-      ["Licencia de manejo", 18, "licencia|licencia de conducir"],
-      ["Pasaporte", 15, "pasaporte|cita del pasaporte|sre"],
-      ["Verificación", 12, "verificacion|verificar|verificar el coche"],
-      ["INE", 9, "ine|credencial|credencial de elector|ife"],
-      ["Placas / tenencia", 7, "placas|tenencia|refrendo"],
-      ["Acta de nacimiento", 5, "acta|actas|registro civil"],
     ]},
     { p: "Qué haces con el aguinaldo", r: [
       ["Pagar deudas / la tarjeta", 34, "deudas|tarjeta|pagar|pagar la tarjeta|tarjeta de credito"],
@@ -93,54 +47,12 @@ window.JUEGO = {
       ["Se va en posadas / fiesta", 6, "fiestas|posadas|fiesta|parrandas|alcohol"],
       ["Una pantalla", 4, "pantalla|television|tele|tv"],
     ]},
-    { p: "Algo que haces en una junta que pudo ser un correo", r: [
-      ["Ver el celular", 36, "celular|cel|telefono|whatsapp|redes"],
-      ["Fingir que pones atención", 17, "fingir|hacer como que escuchas|asentir|hacerse tonto|tomar notas|fingir que tomas notas"],
-      ["Bostezar", 14, "bostezo|aburrirse|aburrirme"],
-      ["Ver el reloj", 11, "reloj|ver la hora|la hora"],
-      ["Dibujar garabatos", 8, "garabatos|dibujar|rayar|garabatear"],
-      ["Dormirse", 6, "dormir|cabecear|dormirme"],
-      ["Comer", 4, "botanear|galletas|comer algo"],
-    ]},
-    { p: "Algo que hace la gente el 12 de diciembre", r: [
-      ["Ir a la Basílica", 35, "basilica|la villa|villa|ir a ver a la virgen|peregrinar|peregrinacion"],
-      ["Cantar las mañanitas a la Virgen", 22, "mañanitas|las mañanitas|cantarle a la virgen|cantar"],
-      ["Rezar / ir a misa", 15, "misa|rezar|iglesia|orar"],
-      ["Felicitar a las Lupes", 12, "lupes|lupita|felicitar|guadalupe|guadalupes"],
-      ["Comer / hacer fiesta", 8, "fiesta|comer|pozole|tamales|celebrar"],
-      ["Empieza el Guadalupe-Reyes", 5, "guadalupe reyes|maraton guadalupe reyes|empezar a tomar"],
-    ]},
-    { p: "Menciona algo que se escribe en el grupo de WhatsApp de la oficina", r: [
-      ["\"Buenos días\"", 30, "buenos dias|buen dia|saludos"],
-      ["\"Enterado\" / \"Ok\"", 24, "enterado|ok|okay|va|sale|de acuerdo|recibido"],
-      ["\"Gracias\"", 15, "gracias|muchas gracias"],
-      ["\"Feliz cumpleaños\"", 11, "cumpleaños|feliz cumple|felicidades|cumple"],
-      ["Memes / stickers", 9, "memes|stickers|sticker|meme|gifs"],
-      ["\"¿Hay home office?\"", 6, "home office|hay home|trabajo en casa"],
-    ]},
-    { p: "Menciona algo que se hace en el puente de Reyes / vacaciones de diciembre", r: [
-      ["Partir la rosca", 32, "rosca|rosca de reyes|partir la rosca|la rosca"],
-      ["Viajar", 20, "viaje|playa|salir de vacaciones|irse de vacaciones|acapulco"],
-      ["Descansar / dormir", 15, "dormir|descansar|nada|no hacer nada"],
-      ["Visitar a la familia", 12, "familia|ir a ver a la familia|visitar a los abuelos|reunion familiar"],
-      ["Ver películas / series", 9, "peliculas|series|netflix|tele"],
-      ["Comer recalentado", 7, "recalentado|comer|tragar"],
-    ]},
     { p: "Algo que le sale al que le toca el muñeco de la rosca", r: [
       ["Tamales el 2 de febrero", 52, "tamales|tamal|candelaria|dos de febrero|2 de febrero|pagar los tamales|dar tamales"],
       ["Atole", 18, "atole|champurrado"],
       ["Hacer la fiesta", 12, "fiesta|organizar|invitar|hacer la comida"],
       ["Vestir al Niño Dios", 9, "niño dios|vestir al niño|vestir|ropa del niño"],
       ["Mala suerte / burlas", 5, "burlas|mala suerte|carrilla|que lo molesten"],
-    ]},
-    { p: "Menciona algo que se pierde en las fiestas de fin de año", r: [
-      ["La dieta", 30, "dieta|la figura|kilos|subir de peso|la linea"],
-      ["El dinero", 22, "dinero|aguinaldo|la quincena|lana"],
-      ["El celular", 14, "cel|telefono|celular"],
-      ["Las llaves", 11, "llaves|llave"],
-      ["La dignidad / la vergüenza", 9, "dignidad|verguenza|la pena|reputacion"],
-      ["La memoria", 6, "memoria|no me acuerdo|la cruda|cruda"],
-      ["El suéter / la chamarra", 4, "sueter|chamarra|abrigo|bufanda"],
     ]},
     { p: "Menciona un regalo que nadie quiere en el intercambio", r: [
       ["Calcetines", 28, "calcetas|calcetin|calceta"],
@@ -151,41 +63,6 @@ window.JUEGO = {
       ["Portarretratos", 7, "portarretrato|cuadro|marco"],
       ["Velas", 5, "vela|veladora|velas aromaticas"],
     ]},
-    { p: "Algo que hace la gente en el Metro", r: [
-      ["Ver el celular", 33, "celular|cel|telefono|redes|whatsapp"],
-      ["Dormirse", 18, "dormir|cabecear|jetearse"],
-      ["Escuchar música", 15, "musica|audifonos|podcast"],
-      ["Ir parado / apretado", 12, "parado|apretado|empujar|empujones|aplastado"],
-      ["Comprarle a los vagoneros", 9, "vagoneros|comprar|vendedores|dulces"],
-      ["Leer", 7, "libro|periodico"],
-      ["Maquillarse", 4, "maquillaje|pintarse"],
-    ]},
-    { p: "Menciona algo de la oficina que siempre falla", r: [
-      ["La impresora", 38, "impresora|imprimir|tinta|copiadora|fotocopiadora"],
-      ["El internet / Wi-Fi", 28, "internet|wifi|red|la red"],
-      ["La computadora", 12, "compu|computadora|sistema|laptop"],
-      ["El aire acondicionado", 8, "aire|clima|aire acondicionado|calefaccion"],
-      ["El elevador", 7, "elevador|ascensor"],
-      ["La cafetera", 5, "cafetera|cafe|microondas"],
-    ]},
-    { p: "Algo que se hace en un cumpleaños en la oficina", r: [
-      ["Cantar las mañanitas", 35, "mañanitas|cantar|cantarle"],
-      ["Partir pastel", 28, "pastel|partir el pastel|comer pastel"],
-      ["La mordida", 12, "mordida|que muerda|que le den la mordida|embarrar|aventar a la cara"],
-      ["Dar regalo / tarjeta", 10, "regalo|tarjeta|cooperacion|coperacha"],
-      ["Decorar el lugar", 8, "globos|decorar|adornar"],
-      ["Salir a comer", 5, "comer|salir|comida"],
-    ]},
-    { p: "Algo que dices cuando te ganan el lugar de estacionamiento", r: [
-      ["Una grosería", 42, "groseria|insulto|mentada|mentar la madre|maldecir"],
-      ["\"¡Yo lo vi primero!\"", 20, "yo lo vi primero|era mio|yo estaba primero|primero"],
-      ["\"¡Ni modo!\"", 14, "ni modo|ya que|ya ni modo"],
-      ["\"¡Qué poca!\"", 12, "que poca|que poca madre|que gacho|abusado|abusivo"],
-      ["Tocar el claxon", 8, "claxon|pitar|pitarle"],
-    ]},
-
-    // ===== Preguntas que sí salieron en el programa (Televisa / TV Azteca) o en videos del programa.
-    //       Las respuestas completas solo salen en video; estos puntos son estimados. =====
     { p: "Además de azúcar, ¿con qué más endulzas?", r: [
       ["Miel", 38, "miel de abeja|miel de maple|maple|agave|miel de agave"],
       ["Splenda / sustituto", 25, "splenda|sustituto|edulcorante|sacarina|canderel|stevia"],
@@ -252,14 +129,6 @@ window.JUEGO = {
       ["A la familia", 10, "familia|hijos"],
       ["Al ejercicio / gym", 7, "gym|gimnasio|ejercicio|deporte"],
     ]},
-    { p: "Menciona algo que puedes encontrar en una casa abandonada", r: [
-      ["Muebles viejos", 30, "muebles|sillon viejo|cama vieja"],
-      ["Telarañas", 25, "telaraña|arañas"],
-      ["Fantasmas", 15, "fantasma|espiritus|espantos|almas en pena"],
-      ["Ratas / ratones", 12, "ratas|ratones|rata"],
-      ["Polvo", 9, "suciedad|tierra"],
-      ["Basura", 6, "cosas viejas|chacharas"],
-    ]},
     { p: "Menciona algo que compras en pares", r: [
       ["Zapatos", 35, "tenis|zapato|chanclas|botas"],
       ["Calcetines", 25, "calcetas|calcetin"],
@@ -298,14 +167,6 @@ window.JUEGO = {
       ["La fecha", 14, "fecha"],
       ["El número de cuenta", 9, "cuenta|numero de cuenta|numero de cheque|folio"],
       ["El banco", 5, "banco"],
-    ]},
-    { p: "Además de lápiz, ¿con qué puedes escribir a mano?", r: [
-      ["Pluma", 50, "pluma|boligrafo|lapicero"],
-      ["Plumón", 18, "plumon|marcador|sharpie"],
-      ["Gis", 12, "gis|tiza"],
-      ["Crayola", 8, "crayolas|crayon|crayones"],
-      ["Colores", 6, "color|lapices de colores"],
-      ["Con el dedo", 4, "dedo|dedos"],
     ]},
     { p: "Menciona algo que tenga alas", r: [
       ["Pájaro", 38, "pajaro|ave|aves|pajaros|paloma|pajarito"],
@@ -363,13 +224,6 @@ window.JUEGO = {
       ["Cuñado / cuñada", 18, "cuñado|cuñada|cunado|cunada"],
       ["Concuño / concuña", 5, "concuño|concuña|concuno"],
     ]},
-    { p: "Menciona un deporte artístico", r: [
-      ["Gimnasia", 40, "gimnasia ritmica|gimnasia artistica|gimnasia"],
-      ["Patinaje", 25, "patinaje artistico|patinaje sobre hielo|patinar"],
-      ["Nado sincronizado", 15, "nado sincronizado|natacion artistica|natacion sincronizada"],
-      ["Baile / danza", 10, "baile|danza|ballet|bailar"],
-      ["Clavados", 7, "clavado|clavados"],
-    ]},
     { p: "¿Qué comerías en una isla desierta?", r: [
       ["Cocos", 38, "coco|agua de coco"],
       ["Pescado", 28, "pescado|peces|pez|mariscos"],
@@ -401,13 +255,6 @@ window.JUEGO = {
       ["Lentes de sol", 10, "lentes|gafas"],
       ["Toalla", 8, "toalla"],
       ["Playera", 5, "playera|camisa|ropa"],
-    ]},
-    { p: "Menciona un color de chile", r: [
-      ["Verde", 40, ""],
-      ["Rojo", 35, ""],
-      ["Amarillo", 12, "guero|güero"],
-      ["Naranja", 8, "anaranjado"],
-      ["Morado / negro", 5, "morado|negro|cafe"],
     ]},
     { p: "¿Cómo te das cuenta de que tu pareja te pone el cuerno?", r: [
       ["Esconde el celular", 35, "celular|cel|telefono|esconde el cel|contraseña|mensajes"],
@@ -493,13 +340,13 @@ window.JUEGO = {
       ["Sal", 5, ""],
       ["Cilantro", 4, ""],
     ]},
-    { p: "Menciona un lugar donde siempre hay mucha cola (fila)", r: [
-      ["El banco", 30, "banco|cajero"],
-      ["La tortillería", 22, "tortilleria|tortillas"],
-      ["Conciertos", 15, "concierto|grupo firme|boletos"],
-      ["El súper", 12, "super|supermercado"],
+    { p: "Menciona un lugar donde haces cola", r: [
+      ["La tortillería", 30, "tortilleria|tortillas"],
+      ["El banco", 25, "banco|cajero"],
+      ["El cine", 15, "cine|boletos"],
+      ["El súper", 12, "super|supermercado|caja"],
       ["Oficinas de gobierno", 10, "gobierno|sat|tramites|ine"],
-      ["El Metro", 7, "metro|metrobus"],
+      ["El Metro", 6, "metro|metrobus"],
     ]},
     { p: "Una forma de decir que estás harto sin decir groserías", r: [
       ["\"Ya me cansé\"", 30, "me canse|cansado|cansada|estoy cansado|ya me canse"],
@@ -517,74 +364,379 @@ window.JUEGO = {
       ["El hermano", 10, "hermano|hermana|hermanito"],
       ["El esposo", 6, "esposo|esposa|pareja|marido"],
     ]},
+    { p: "Menciona algo que se necesita para organizar una fiesta de XV años", r: [
+      ["Dinero", 32, "dinero|lana|varo|presupuesto"],
+      ["El vestido", 22, "vestido"],
+      ["Padrinos", 15, "padrinos|padrino|madrinas"],
+      ["Chambelanes", 12, "chambelan|chambelanes"],
+      ["El vals", 10, "vals|baile"],
+      ["La quinceañera", 6, "quinceañera|festejada|la niña"],
+    ]},
+    { p: "¿Qué haces para quitarte un dolor de cabeza?", r: [
+      ["Tomar una pastilla", 40, "pastilla|medicina|medicamento|aspirina|paracetamol|tomar algo"],
+      ["Dormir", 22, "dormirme|acostarme|dormir"],
+      ["Descansar", 15, "descanso|relajarme|reposar"],
+      ["Ir al médico", 10, "medico|doctor"],
+      ["Ponerte hielo", 8, "hielo|bolsa de hielo|compresa|trapo mojado"],
+    ]},
+    { p: "Prenda de ropa que utilizas para dormir", r: [
+      ["Pijama", 45, "pijama|piyama|pants"],
+      ["Playera", 20, "playera|camiseta"],
+      ["Short", 14, "shorts|short"],
+      ["Camisón", 10, "camison|bata"],
+      ["Ropa interior", 8, "calzones|ropa interior|boxer|chones"],
+    ]},
+    { p: "¿Qué haces para recordar algo?", r: [
+      ["Apuntarlo", 38, "apuntar|anotar|anotarlo|escribirlo|libreta|nota"],
+      ["Pensarlo", 25, "pensar|concentrarme|hacer memoria"],
+      ["Repetirlo", 15, "repetir|memorizar|memorizarlo"],
+      ["Regresar al lugar donde estabas", 10, "regresar|volver al lugar|lugar"],
+      ["Ver fotos", 7, "fotos|foto"],
+    ]},
+    { p: "¿A qué lugar te llevas el celular?", r: [
+      ["Al baño", 30, "baño"],
+      ["Al trabajo", 22, "trabajo|chamba|oficina"],
+      ["A la escuela", 15, "escuela"],
+      ["A todos lados / a la calle", 12, "calle|todos lados|a todas partes"],
+      ["A la cama / recámara", 10, "cama|recamara|cuarto"],
+      ["Al súper", 6, "super|supermercado|tienda"],
+    ]},
+    { p: "Menciona un tipo de falda", r: [
+      ["Minifalda / corta", 30, "mini|minifalda|corta"],
+      ["Larga", 22, "larga"],
+      ["Tableada", 15, "tableada|escolar|de colegio"],
+      ["Pegada / lápiz", 12, "pegada|entallada|lapiz|tubo"],
+      ["Circular", 9, "circular|amplia|de vuelo"],
+      ["De mezclilla", 7, "mezclilla"],
+    ]},
+    { p: "Menciona una canción famosa de Selena", r: [
+      ["Como la flor", 35, "como la flor"],
+      ["Amor prohibido", 20, "amor prohibido"],
+      ["Bidi bidi bom bom", 15, "bidi bidi|bidi bidi bom bom|bidi"],
+      ["Si una vez", 12, "si una vez"],
+      ["Baila esta cumbia", 10, "baila esta cumbia|cumbia"],
+      ["Techno cumbia", 6, "techno cumbia|tecno"],
+    ]},
+    { p: "Personaje famoso que ha contribuido a la paz mundial", r: [
+      ["Gandhi", 30, "gandhi|ghandi|mahatma"],
+      ["Madre Teresa de Calcuta", 22, "madre teresa|teresa de calcuta"],
+      ["Juan Pablo II", 18, "juan pablo|papa|el papa"],
+      ["Nelson Mandela", 12, "mandela"],
+      ["Dalái Lama", 8, "dalai lama|dalai"],
+      ["Benito Juárez", 6, "juarez|benito"],
+    ]},
+    { p: "Parte del cuerpo que presumes cuando vas al gimnasio", r: [
+      ["Los brazos", 40, "brazos|bíceps|biceps|brazo"],
+      ["El abdomen", 22, "abdomen|panza|cuadritos|six pack|lavadero"],
+      ["Las piernas", 15, "piernas"],
+      ["Las pompas", 10, "pompas|nalgas|gluteos|trasero"],
+      ["El pecho", 8, "pecho|pectorales"],
+    ]},
+    { p: "Cuando hace falta una sacudida, ¿a qué mueble le pasas primero el plumero?", r: [
+      ["El librero", 30, "librero|libros|estante"],
+      ["La mesa", 22, "mesa|mesita|mesa de centro"],
+      ["El mueble de la tele", 18, "tele|television|mueble de la tele|centro de entretenimiento"],
+      ["El ropero / cómoda", 12, "ropero|comoda|closet|tocador"],
+      ["El comedor", 8, "comedor"],
+      ["La repisa", 5, "repisa|vitrina"],
+    ]},
+    { p: "Razón por la que una abuelita se quitaría su dentadura postiza", r: [
+      ["Para dormir", 35, "dormir|dormirse|en la noche"],
+      ["Para lavarla", 22, "lavarla|limpiarla|lavar"],
+      ["Porque le lastima", 15, "lastima|duele|molesta"],
+      ["Para comer", 12, "comer"],
+      ["Para asustar a los nietos", 8, "asustar|nietos|jugar"],
+    ]},
+    { p: "Parte del cuerpo que te rechina cuando das el viejazo", r: [
+      ["Las rodillas", 40, "rodilla|rodillas"],
+      ["La espalda", 22, "espalda|columna"],
+      ["Los huesos", 12, "huesos|hueso|articulaciones"],
+      ["La cadera", 10, "cadera"],
+      ["El cuello", 8, "cuello"],
+      ["Los tobillos", 5, "tobillo|tobillos"],
+    ]},
+    { p: "Futbolista mexicano al que pondrías en un billete", r: [
+      ["Hugo Sánchez", 35, "hugo|hugo sanchez"],
+      ["Cuauhtémoc Blanco", 25, "cuauhtemoc|cuau|blanco"],
+      ["Chicharito", 15, "chicharito|javier hernandez|chicharo"],
+      ["Rafa Márquez", 10, "rafa|marquez|rafael marquez"],
+      ["Memo Ochoa", 8, "ochoa|memo"],
+      ["Jorge Campos", 5, "campos"],
+    ]},
+    { p: "¿Qué haces cuando te quedas sin luz?", r: [
+      ["Prender una vela", 40, "vela|velas|veladora|veladoras"],
+      ["Usar la lámpara del celular", 22, "lampara|linterna|celular|cel"],
+      ["Dormirte", 15, "dormir|dormirme|acostarme"],
+      ["Hablar a la CFE", 10, "cfe|reportar|llamar"],
+      ["Esperar", 8, "esperar|esperarme"],
+    ]},
+    { p: "Menciona algo por lo que Londres es famoso", r: [
+      ["El Big Ben", 35, "big ben|reloj|bigben"],
+      ["La reina / familia real", 25, "reina|rey|familia real|realeza|palacio"],
+      ["El Puente de Londres", 12, "puente|tower bridge"],
+      ["El futbol", 10, "futbol|premier"],
+      ["El té", 8, "te"],
+      ["La lluvia / neblina", 6, "lluvia|neblina|niebla|nublado"],
+    ]},
+    { p: "Menciona un tipo de oso", r: [
+      ["Panda", 35, "panda|oso panda"],
+      ["Polar", 30, "polar|oso polar|blanco"],
+      ["Grizzly", 12, "grizzly|grizli|gris"],
+      ["Pardo", 10, "pardo|cafe"],
+      ["Negro", 8, "negro"],
+    ]},
+    { p: "Nombre con el que también se le conoce a una cueva", r: [
+      ["Caverna", 40, "caverna"],
+      ["Gruta", 25, "gruta|grutas"],
+      ["Agujero / hoyo", 15, "agujero|hoyo"],
+      ["Madriguera", 10, "madriguera"],
+      ["Túnel", 6, "tunel|mina"],
+    ]},
+    { p: "Oficio en el que trabajas y ganas propinas", r: [
+      ["Mesero", 40, "mesero|mesera|meseros"],
+      ["Valet parking", 18, "valet|acomodador|estacionador"],
+      ["Cerillito / empacador", 15, "cerillito|empacador|empacar"],
+      ["Gasolinero", 12, "gasolinero|gasolinera|despachador"],
+      ["Bolero", 8, "bolero|bolear zapatos"],
+      ["Repartidor", 5, "repartidor|delivery|rappi"],
+    ]},
+    { p: "Artículos que comúnmente se venden en los vagones del Metro", r: [
+      ["Dulces / chicles", 35, "dulces|chicles|chocolates|caramelos"],
+      ["Discos / música", 20, "discos|cd|musica|usb"],
+      ["Audífonos", 12, "audifonos"],
+      ["Cargadores", 10, "cargador|cables"],
+      ["Libros / revistas", 8, "libros|revistas"],
+      ["Plumas", 6, "plumas|lapices"],
+    ]},
+    { p: "Prenda de vestir favorita de los adolescentes", r: [
+      ["Jeans", 30, "jeans|pantalon|mezclilla|pantalones"],
+      ["Tenis", 25, "tenis|zapatos"],
+      ["Playeras", 18, "playera|camiseta"],
+      ["Sudadera", 12, "sudadera|hoodie"],
+      ["Gorra", 8, "gorra|cachucha"],
+    ]},
+    { p: "Material con el que se puede hacer un muñeco", r: [
+      ["Tela", 35, "tela|trapo|retazos"],
+      ["Plástico", 22, "plastico"],
+      ["Madera", 15, "madera"],
+      ["Peluche / felpa", 10, "peluche|felpa|algodon"],
+      ["Barro", 8, "barro|arcilla|plastilina"],
+      ["Papel", 5, "papel|carton"],
+    ]},
+    { p: "Cavidades del cuerpo que debes limpiar", r: [
+      ["La nariz", 35, "nariz"],
+      ["Los oídos", 28, "oidos|orejas|oido"],
+      ["La boca", 20, "boca|dientes"],
+      ["El ombligo", 10, "ombligo"],
+    ]},
+    { p: "Le preguntamos a 100 mujeres: después de un pleito, para pedirle perdón a tu novio, ¿qué le regalarías?", r: [
+      ["Flores", 32, "flores|flor|rosas|ramo"],
+      ["Una tarjeta", 22, "tarjeta|carta"],
+      ["Un beso", 18, "beso|besos"],
+      ["Una loción", 12, "locion|perfume"],
+      ["Chocolates", 8, "chocolate|chocolates|dulces"],
+    ]},
+    { p: "¿Cuál es el gasto mensual más fuerte en una casa?", r: [
+      ["La comida", 35, "comida|despensa|super|mandado"],
+      ["La renta", 25, "renta|hipoteca"],
+      ["El teléfono", 15, "telefono|celular|internet"],
+      ["El gas", 12, "gas"],
+      ["La luz", 8, "luz|electricidad"],
+    ]},
+    { p: "Menciona una bebida mezclada que se sirve en un bar", r: [
+      ["Margarita", 40, "margarita|margaritas"],
+      ["Cuba", 28, "cuba|cuba libre|cubita"],
+      ["Piña colada", 18, "piña colada|pina colada"],
+      ["Vampiro", 9, "vampiro|vampiros"],
+    ]},
   ],
 
-  // ===== DINERO RÁPIDO: preguntas cortas (se eligen 5 al azar) =====
+  // ===== DINERO RÁPIDO (salen 5 al azar) =====
   dineroRapido: [
-    { p: "Una fruta que se pone en el ponche", r: [
-      ["Guayaba", 35, "guayabas"], ["Tejocote", 25, "tejocotes"], ["Caña", 15, "caña de azucar|cañas"],
-      ["Manzana", 10, "manzanas"], ["Ciruela pasa", 7, "ciruela|ciruelas|pasas"], ["Naranja", 5, "naranjas"],
+    { p: "¿Qué no puede faltar en una cena romántica?", r: [
+      ["Velas", 40, "vela|velas"],
+      ["Vino", 22, "vino|champaña"],
+      ["Flores", 15, "flores|rosas"],
+      ["Música", 10, "musica"],
+      ["La comida", 8, "comida|cena"],
     ]},
-    { p: "Aroma de un limpiador para pisos", r: [
-      ["Lavanda", 45, "lavanda|lavanda fresca"], ["Pino", 20, "pinol|pino"], ["Limón", 12, "limon|citrico"],
-      ["Flores", 10, "floral|rosas"], ["Mar / brisa marina", 8, "mar|brisa|marina|oceano"], ["Canela", 5, "manzana canela|manzana"],
+    { p: "¿Qué hacen los niños en el recreo?", r: [
+      ["Jugar", 36, "jugar|juegan"],
+      ["Comer", 28, "comer|lonche|desayunar"],
+      ["Correr", 20, "correr"],
+      ["Platicar", 8, "platicar"],
+      ["Pelear", 5, "pelear"],
     ]},
-    { p: "Un color de coche", r: [
-      ["Blanco", 32, ""], ["Negro", 24, ""], ["Gris / plata", 18, "gris|plata|plateado"],
-      ["Rojo", 12, ""], ["Azul", 9, ""], ["Verde", 3, ""],
+    { p: "Fenómeno natural que te impresiona", r: [
+      ["Terremoto", 30, "terremoto|temblor|sismo"],
+      ["Huracán", 27, "huracan"],
+      ["Tornado", 18, "tornado"],
+      ["Tsunami", 12, "tsunami|maremoto"],
+      ["Volcán", 8, "volcan|erupcion"],
     ]},
-    { p: "Algo que tomas en la mañana", r: [
-      ["Café", 45, "cafecito"], ["Jugo de naranja", 20, "jugo|jugo de naranja"], ["Leche", 12, "licuado"],
-      ["Agua", 10, ""], ["Té", 7, "te|tecito"], ["Atole / champurrado", 4, "atole|champurrado"],
+    { p: "¿Qué mueves cuando bailas?", r: [
+      ["Los pies", 51, "pies|pie"],
+      ["La cadera", 20, "cadera"],
+      ["Los brazos", 12, "brazos|manos"],
+      ["Todo", 8, "todo|el cuerpo"],
+      ["La cintura", 5, "cintura"],
     ]},
-    { p: "Un regalo típico de Navidad", r: [
-      ["Ropa", 30, "sueter|pijama"], ["Juguetes", 22, "juguete"], ["Perfume", 15, "loción|locion"],
-      ["Celular", 12, "cel|telefono"], ["Dinero", 10, "efectivo|tarjeta de regalo"], ["Chocolates", 6, "chocolate|dulces"],
+    { p: "Oficio o profesión que prefieren los niños para cuando sean grandes", r: [
+      ["Bombero", 35, "bombero"],
+      ["Doctor", 22, "doctor|medico"],
+      ["Policía", 15, "policia"],
+      ["Futbolista", 12, "futbolista|futbol"],
+      ["Maestro", 8, "maestro|maestra"],
     ]},
-    { p: "Un deporte que ve la gente en la tele", r: [
-      ["Futbol", 55, "fut|soccer"], ["Box", 15, "boxeo"], ["Futbol americano", 12, "americano|nfl"],
-      ["Beisbol", 8, "beis"], ["Lucha libre", 5, "lucha"], ["Fórmula 1", 3, "f1|formula uno|carreras"],
+    { p: "¿Para qué utilizas un silbato?", r: [
+      ["Para llamar a alguien", 37, "llamar|hablar|chiflar|llamar a alguien"],
+      ["Para arbitrar", 25, "arbitro|arbitrar|partido|futbol"],
+      ["Para emergencias", 15, "emergencia|auxilio|ayuda|pedir ayuda"],
+      ["Para dar órdenes", 10, "ordenes|alto|parar"],
+      ["Para el perro", 6, "perro"],
     ]},
-    { p: "Algo que se hace en Año Nuevo", r: [
-      ["Comer 12 uvas", 40, "uvas|las uvas|12 uvas"], ["Brindar / abrazar", 20, "brindar|abrazos|abrazar"],
-      ["Pedir deseos / propósitos", 15, "deseos|propositos|pedir deseos"], ["Salir con maletas", 10, "maletas|maleta|darle la vuelta a la cuadra"],
-      ["Ponerse calzones rojos o amarillos", 8, "calzones|chones|ropa interior"], ["Ir a la fiesta", 5, "fiesta|bailar"],
+    { p: "¿Qué usas para nadar?", r: [
+      ["Traje de baño", 44, "traje de baño|bikini|traje"],
+      ["Goggles", 20, "goggles|lentes|googles"],
+      ["Gorra", 15, "gorra|gorro"],
+      ["Flotadores", 10, "flotador|flotadores|salvavidas"],
+      ["Aletas", 6, "aletas"],
     ]},
-    { p: "Un animal que hay en una granja", r: [
-      ["Vaca", 30, "vacas|toro"], ["Gallina", 22, "gallinas|pollo|gallo"], ["Cerdo", 18, "puerco|cochino|marrano|cerdito"],
-      ["Caballo", 14, "caballos"], ["Borrego", 9, "oveja|borregos|ovejas"], ["Pato", 4, "patos"],
+    { p: "Algo que te puedes poner postizo", r: [
+      ["Uñas", 35, "uñas|unas"],
+      ["Pestañas", 25, "pestañas|pestanas"],
+      ["Pelo / peluca", 15, "pelo|peluca|cabello|extensiones"],
+      ["Dientes", 12, "dientes|dentadura"],
+      ["Bigote", 8, "bigote|barba"],
     ]},
-    { p: "Algo que siempre se te olvida al salir de casa", r: [
-      ["Las llaves", 38, "llaves|llave"], ["El celular", 25, "celular|cel|telefono"], ["La cartera", 15, "cartera|dinero|monedero"],
-      ["El cargador", 8, "cargador"], ["Los lentes", 7, "lentes|anteojos"], ["Apagar la estufa", 5, "estufa|el gas|la luz"],
+    { p: "Si llevas dinero contigo, ¿dónde lo guardas?", r: [
+      ["En la cartera", 40, "cartera|billetera"],
+      ["En la bolsa", 20, "bolsa|bolso"],
+      ["En el bolsillo", 18, "bolsillo|bolsa del pantalon"],
+      ["En el brasier", 12, "brasier|bra|sosten"],
+      ["En el zapato", 6, "zapato|calcetin"],
     ]},
-    { p: "Un platillo que lleva mole", r: [
-      ["Enchiladas", 35, "enmoladas|enchiladas de mole"], ["Pollo", 30, "pollo con mole|mole con pollo"], ["Tamales", 12, "tamal"],
-      ["Arroz", 10, "arroz con mole"], ["Romeritos", 8, "romerito"], ["Guajolote", 4, "pavo"],
+    { p: "Maquillaje que se queda marcado en la almohada", r: [
+      ["Labial", 45, "labial|lapiz labial|bilet"],
+      ["Rubor", 16, "rubor|chapas"],
+      ["Rímel", 15, "rimel|mascara"],
+      ["Base", 12, "base|polvo"],
+      ["Sombras", 8, "sombras|sombra"],
     ]},
-    { p: "Una palabra que dicen mucho los chilangos", r: [
-      ["Güey", 40, "wey|guey|we"], ["Neta", 18, "la neta"], ["Chido", 15, "chida"],
-      ["Órale", 12, "orale"], ["Chale", 8, ""], ["No manches", 5, "no mames|no manches"],
+    { p: "Menciona un animal con rayas", r: [
+      ["Cebra", 36, "cebra"],
+      ["Tigre", 30, "tigre"],
+      ["Mapache", 10, "mapache"],
+      ["Zorrillo", 10, "zorrillo"],
+      ["Abeja", 8, "abeja"],
     ]},
-    { p: "Algo que hay en un mercado mexicano", r: [
-      ["Fruta", 28, "frutas|verdura|verduras"], ["Comida / fondas", 22, "comida|fonda|quesadillas|garnachas"], ["Carne", 15, "carniceria|pollo"],
-      ["Flores", 12, "flor"], ["Jugos", 10, "jugo|licuados"], ["Piñatas", 8, "piñata|pinata"],
+    { p: "Servicio que te cortan si olvidas pagarlo", r: [
+      ["La luz", 45, "luz|electricidad"],
+      ["El internet", 20, "internet|wifi"],
+      ["El agua", 13, "agua"],
+      ["El teléfono", 12, "telefono|celular"],
+      ["El cable", 6, "cable|television|netflix"],
     ]},
-    { p: "Algo que usas cuando hace frío", r: [
-      ["Chamarra", 38, "chamarras|abrigo|sueter"], ["Bufanda", 20, ""], ["Guantes", 14, ""],
-      ["Gorro", 12, "gorra"], ["Cobija", 10, "cobijas|manta"], ["Calentador", 5, "calefaccion|boiler"],
+    { p: "¿Qué puedes limpiar con un pañuelo?", r: [
+      ["La nariz", 40, "nariz|mocos"],
+      ["Las lágrimas", 22, "lagrimas|ojos|llanto"],
+      ["El sudor", 15, "sudor|frente"],
+      ["Los lentes", 12, "lentes"],
+      ["La boca", 8, "boca"],
     ]},
-    { p: "Algo que se hace en una boda mexicana", r: [
-      ["Bailar", 35, "baile|la vibora de la mar|vibora"], ["Comer", 20, "cena|banquete"], ["Tomar", 18, "tequila|brindar|beber"],
-      ["Aventar el ramo", 12, "ramo|liga"], ["Llorar", 8, "llanto"], ["Tomarse fotos", 5, "fotos"],
+    { p: "Clase que tomas en un gimnasio", r: [
+      ["Baile / zumba", 35, "baile|zumba|bailar"],
+      ["Spinning", 20, "spinning|bici"],
+      ["Yoga", 15, "yoga"],
+      ["Pilates", 12, "pilates"],
+      ["Box", 10, "box|boxeo"],
     ]},
-    { p: "Una marca de refresco", r: [
-      ["Coca-Cola", 55, "coca|coca cola"], ["Pepsi", 14, ""], ["Jarritos", 10, "jarrito"],
-      ["Sprite", 8, ""], ["Fanta", 7, ""], ["Peñafiel", 4, "peñafiel|squirt|boing"],
+    { p: "Señalamiento que ves en una carretera", r: [
+      ["Alto", 25, "alto|stop"],
+      ["Velocidad máxima", 22, "velocidad|limite de velocidad|maxima"],
+      ["Curva peligrosa", 18, "curva|curvas"],
+      ["Desviación", 12, "desviacion"],
+      ["No rebasar", 10, "no rebasar|rebasar"],
     ]},
-    { p: "Algo que haces antes de dormir", r: [
-      ["Ver el celular", 35, "celular|cel|redes"], ["Lavarte los dientes", 25, "dientes|cepillarse"], ["Ver la tele", 15, "tele|series|netflix"],
-      ["Rezar", 10, "orar"], ["Ponerte la pijama", 8, "pijama|cambiarse"], ["Leer", 5, "libro"],
+    { p: "Vegetal que preparas como botana", r: [
+      ["Pepino", 35, "pepino|pepinos"],
+      ["Jícama", 25, "jicama"],
+      ["Zanahoria", 18, "zanahoria"],
+      ["Papa", 14, "papa|papas"],
+      ["Elote", 5, "elote"],
+    ]},
+    { p: "Menciona un insecto que vuela", r: [
+      ["Mosca", 38, "mosca|moscas"],
+      ["Mosquito", 25, "mosquito|zancudo"],
+      ["Abeja", 15, "abeja"],
+      ["Mariposa", 12, "mariposa"],
+      ["Libélula", 6, "libelula|caballito del diablo"],
+    ]},
+    { p: "Ocupación que los niños piensan que es heroica", r: [
+      ["Bombero", 40, "bombero"],
+      ["Policía", 25, "policia"],
+      ["Doctor", 15, "doctor|medico"],
+      ["Astronauta", 8, "astronauta"],
+      ["Soldado", 2, "soldado|militar"],
+    ]},
+    { p: "Animal que pone los huevos más grandes", r: [
+      ["Avestruz", 55, "avestruz"],
+      ["Gallina", 15, "gallina"],
+      ["Tortuga", 12, "tortuga"],
+      ["Dinosaurio", 8, "dinosaurio"],
+      ["Cocodrilo", 5, "cocodrilo"],
+    ]},
+    { p: "Usos de la cera", r: [
+      ["Para hacer velas", 45, "velas|vela"],
+      ["Para depilar", 25, "depilar|depilacion"],
+      ["Para encerar el piso", 15, "piso|encerar"],
+      ["Para el coche", 8, "coche|carro"],
+      ["Para el pelo", 5, "pelo|cabello"],
+    ]},
+    { p: "Menciona un tipo de miel", r: [
+      ["De abeja", 45, "abeja"],
+      ["De maple", 24, "maple"],
+      ["De agave", 15, "agave"],
+      ["De maíz", 8, "maiz|karo"],
+      ["De caña", 5, "caña"],
+    ]},
+    { p: "Color de un uniforme militar", r: [
+      ["Verde", 60, "verde|verde olivo"],
+      ["Camuflaje", 20, "camuflaje|camuflado"],
+      ["Café", 10, "cafe"],
+      ["Azul", 5, "azul"],
+    ]},
+    { p: "Partes de un huevo", r: [
+      ["La yema", 45, "yema"],
+      ["La clara", 35, "clara"],
+      ["El cascarón", 15, "cascaron|cascara"],
+    ]},
+    { p: "Algo que una mujer embarazada no debe hacer", r: [
+      ["Fumar", 40, "fumar|cigarro"],
+      ["Tomar alcohol", 20, "tomar|alcohol|beber"],
+      ["Cargar cosas pesadas", 14, "cargar|cosas pesadas"],
+      ["Hacer ejercicio pesado", 10, "ejercicio|correr"],
+      ["Desvelarse", 6, "desvelarse|enojarse"],
+    ]},
+    { p: "Torneo que se juega en una mesa", r: [
+      ["Ajedrez", 40, "ajedrez"],
+      ["Tenis de mesa / ping pong", 24, "ping pong|tenis de mesa|pingpong|tenis"],
+      ["Póker / cartas", 15, "poker|cartas|baraja"],
+      ["Dominó", 10, "domino"],
+      ["Billar", 7, "billar"],
+    ]},
+    { p: "Color de tinta en las plumas", r: [
+      ["Azul", 39, "azul"],
+      ["Negra", 31, "negra|negro"],
+      ["Roja", 20, "roja|rojo"],
+      ["Verde", 6, "verde"],
+    ]},
+    { p: "Algo que se le pone a un elote hervido", r: [
+      ["Mayonesa", 33, "mayonesa|mayo"],
+      ["Queso", 25, "queso"],
+      ["Limón", 18, "limon"],
+      ["Chile", 16, "chile|chilito|tajin"],
+      ["Sal", 6, "sal"],
     ]},
   ],
 };
