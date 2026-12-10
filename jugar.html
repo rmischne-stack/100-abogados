@@ -83,6 +83,10 @@
         <button class="dur" data-h="duracion" data-min="45">45 min</button>
         <button class="dur" data-h="duracion" data-min="60">1 hora</button>
       </div>
+      <p class="full" id="hDurTxt" style="font-size:15px;color:#FFC000"></p>
+      <p class="full" style="margin-top:4px">Nombres de los equipos:</p>
+      <input class="full" id="hNom0" maxlength="22" style="font-size:18px;padding:10px">
+      <input class="full" id="hNom1" maxlength="22" style="font-size:18px;padding:10px">
       <button class="btn full" data-h="empezar">▶ ¡Empezar juego!</button>
     </div>
     <div class="grid" id="hostJuego">
@@ -170,6 +174,7 @@ function entrar(){
 }
 $("btnEntrar").addEventListener("click", entrar);
 $("inNombre").addEventListener("keydown", e => { if(e.key === "Enter") entrar(); });
+[0, 1].forEach(t => $("hNom" + t).addEventListener("change", e => cmd("nombreEquipo", { t, nombre: e.target.value }, true)));
 $("btnCambiarNombre").addEventListener("click", () => { miNombre = ""; $("inNombre").value = lsGet("mmi100_nombre") || ""; pintar(); });
 
 // ---------- botones de la conductora ----------
@@ -206,6 +211,8 @@ function pintar(){
     $("hostJuego").classList.toggle("oculto", S.fase === "lobby");
     document.querySelectorAll(".dur").forEach(b => b.classList.toggle("activo", Number(b.dataset.min) === S.duracion));
     $("hPausa").textContent = S.pausa ? "▶ Seguir" : "⏸ Pausa";
+    const dd = (S.duraciones || []).find(x => x.min === S.duracion); if(dd) $("hDurTxt").textContent = dd.n + " preguntas (aprox. " + (dd.min === 60 ? "1 hora" : dd.min + " min") + ") + Dinero Rápido";
+    [0, 1].forEach(t => { const el = $("hNom" + t); if(document.activeElement !== el) el.value = S.equipos[t].nombre; });
     if($("vHost").dataset.fase !== S.fase){ $("vHost").open = S.fase === "lobby"; $("vHost").dataset.fase = S.fase; }
   }
   if(soyHost) pintarListaHost();
@@ -288,7 +295,9 @@ function vista(j){
     const lista = S.sorteado && eq !== null && eq !== undefined
       ? '<div class="equipo-badge e' + eq + '">Te tocó:<br>' + esc(eqNom(eq)) + ' 🎉</div><p class="lista">Tu equipo: ' + S.jugadores.filter(x => x.equipo === eq).map(x => esc(x.nombre)).join(", ") + "</p>"
       : '<p class="grande">⏳ Espera el sorteo de equipos</p><p class="lista">Ya entraron: ' + S.jugadores.map(x => esc(x.nombre)).join(", ") + "</p>";
-    return { clave: "lobby" + JSON.stringify(S.jugadores.map(x => [x.nombre, x.equipo])) + S.sorteado, html: '<h1>¡Ya estás dentro, ' + esc(miNombre) + '! ✅</h1>' + lista + '<p>Mira la pantalla grande 📺</p>' };
+    const puedeCambiar = S.sorteado && eq !== null && eq !== undefined;
+    return { clave: "lobby" + JSON.stringify(S.jugadores.map(x => [x.nombre, x.equipo])) + S.sorteado + JSON.stringify(S.equipos.map(e => e.nombre)), html: '<h1>¡Ya estás dentro, ' + esc(miNombre) + '! ✅</h1>' + lista + (puedeCambiar ? '<button class="btn azul" id="bCamb">⇄ Cambiarme a ' + esc(eqNom(1 - eq)) + "</button>" : "") + '<p>Mira la pantalla grande 📺</p>',
+      montar(){ const b = $("bCamb"); if(b) b.addEventListener("click", () => cmd("cambiarme")); } };
   }
   if(f === "final" || f === "fin"){
     const [a, b] = S.equipos; const txt = a.puntos === b.puntos ? "¡Empate! 🤝" : "¡Ganan " + esc(a.puntos > b.puntos ? a.nombre : b.nombre) + "! 🏆";

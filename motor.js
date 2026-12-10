@@ -12,7 +12,7 @@ const $ = id => document.getElementById(id);
 // ---------- ajustes ----------
 const SEG_BOTON = 25, SEG_RESP = 35, SEG_DECIDIR = 15, SEG_ROBO = 45, SEG_FIN = 9, SEG_PRESENTAR = 4;
 const DR_SEG = [60, 75], DR_META = 200;
-const DURACIONES = [ { min: 15, n: 6 }, { min: 30, n: 12 }, { min: 45, n: 18 }, { min: 60, n: 24 } ];
+const DURACIONES = [ { min: 15, n: 8 }, { min: 30, n: 16 }, { min: 45, n: 24 }, { min: 60, n: 32 } ];
 const CLAVE = "mmi100_estado_v3", CLAVE_SALA = "mmi100_sala_v3", CLAVE_PIN = "mmi100_pin_v3";
 
 const PREG = J.preguntas.map(q => ({ p: q.p, r: q.r.slice(0, 8).map(a => ({ t: String(a[0]), p: Number(a[1]) || 0, a: a[2] || "" })) }));
@@ -408,6 +408,12 @@ function comando(c, d, quien){
     case "borrarTodo": if(host){ quitarReloj(); S = estadoNuevo(); deshacer = null; S.equipos[0].nombre = J.equipos[0]; S.equipos[1].nombre = J.equipos[1]; } break;
     case "quitarJugador": if(host) quitarJugador(d.id); break;
     case "regresar": if(host) regresar(); break;
+    case "cambiarme":
+      if(S.fase === "lobby" && S.jugadores[quien]){
+        const j = S.jugadores[quien], nuevo = j.equipo === 0 ? 1 : 0;
+        S.orden = S.orden.map(l => l.filter(x => x !== quien)); S.orden[nuevo].push(quien); j.equipo = nuevo; S.sorteado = true;
+      }
+      break;
     case "cambiarEquipo":
       if(host && S.jugadores[d.id]){
         const j = S.jugadores[d.id], nuevo = j.equipo === 0 ? 1 : 0;
@@ -629,7 +635,7 @@ function pintarLobby(){
   }
   document.querySelectorAll(".dur").forEach(b => b.classList.toggle("activo", Number(b.dataset.min) === S.duracion));
   const d = DURACIONES.find(x => x.min === S.duracion);
-  $("durTxt").textContent = "≈ " + d.n + " preguntas + Dinero Rápido";
+  $("durTxt").textContent = d.n + " preguntas (aprox. " + (d.min === 60 ? "1 hora" : d.min + " min") + ") + Dinero Rápido";
   [0, 1].forEach(t => { if(document.activeElement !== $("nom" + t)) $("nom" + t).value = S.equipos[t].nombre; });
   $("btnSortear").textContent = S.sorteado ? "🎲 Volver a sortear" : "🎲 Sortear equipos";
 }
