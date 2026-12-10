@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#560769">
+<title>Botón · 100 Abogados Dijeron MMI</title>
+<style>
+  :root{--oro:#FFC000;--rojo:#F72C58;--gris:#e7c6f5;--magenta:#F000B7;--cian:#00D9FF}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#560769 url(img/stage.jpg) center/cover no-repeat;color:#fff;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}
+  .oculto{display:none !important}
+  .barra{padding:10px 14px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;background:#0008}
+  .ok{color:#7dffa1}.mal{color:#ffb3b8}
+  .vista{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
+  h1{margin:0;font-size:26px;color:var(--oro)}
+  p{margin:0;font-weight:600;color:#dbe4ff}
+  input{font:inherit;font-size:17px;padding:12px;border-radius:999px;border:3px solid var(--magenta);background:#18043acc;color:#fff;text-align:center;width:100%;max-width:340px}
+  .equipo{width:100%;max-width:340px;border:none;padding:24px 20px;font-size:22px;font-weight:900;color:#fff;background:url(img/btn-rojo.png) center/100% 100% no-repeat;text-shadow:0 2px 0 #0008;min-height:84px}
+  .equipo:nth-of-type(2){background-image:url(img/btn-azul.png)}
+  .equipo:active{transform:scale(.97)}
+  .mi-equipo{font-size:20px;font-weight:900}
+  .boton{width:80vw;max-width:360px;aspect-ratio:300/250;border:none;background:url(img/buzzer-red-cel.png) center/contain no-repeat;color:transparent;font-size:0;touch-action:manipulation;filter:drop-shadow(0 10px 20px #000a);transition:transform .08s}
+  .boton.azul{background-image:url(img/buzzer-blue-cel.png)}
+  .boton:active{transform:scale(.92) translateY(8px)}
+  .boton:disabled{filter:grayscale(.9) brightness(.6)}
+  .logo-cel{width:200px;filter:drop-shadow(0 4px 8px #0008)}
+  .msg,.mi-equipo{text-shadow:0 2px 0 #000a}
+  .msg{font-size:22px;font-weight:900;min-height:60px;display:flex;align-items:center;justify-content:center}
+  .gano{color:#7dffa1}
+  .link{background:none;border:none;color:var(--gris);text-decoration:underline;font-size:14px}
+</style>
+</head>
+<body>
+<div class="barra"><span>🔔 Botón</span><span id="estado" class="mal">Conectando…</span></div>
+
+<section id="vistaCargando" class="vista"><p>Conectando con la pantalla del juego…</p></section>
+
+<section id="vistaEquipo" class="vista oculto">
+  <img class="logo-cel" src="img/logo-cel.png" alt="100 Abogados Dijeron">
+  <h1>¿De qué equipo eres?</h1>
+  <input id="nombre" maxlength="20" placeholder="Tu nombre (opcional)">
+  <button class="equipo" data-eq="0" id="e0"></button>
+  <button class="equipo" data-eq="1" id="e1"></button>
+</section>
+
+<section id="vistaBoton" class="vista oculto">
+  <div class="mi-equipo" id="miEquipo"></div>
+  <button class="boton" id="boton">¡BOTÓN!</button>
+  <div class="msg" id="msg"></div>
+  <button class="link" id="cambiar">Cambiar de equipo</button>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+(function(){
+"use strict";
+const ROL = "boton";
+const sala = new URLSearchParams(location.search).get("sala");
+const $ = id => document.getElementById(id);
+let peer = null, conn = null, reintento = null, vigia = null, E = null;
+let miEquipo = null, yoPresione = false;
+try{ const g = sessionStorage.getItem("cien_eq"); if(g === "0" || g === "1") miEquipo = Number(g); $("nombre").value = sessionStorage.getItem("cien_nom") || ""; }catch(e){}
+
+function estado(txt, ok){ const e = $("estado"); e.textContent = txt; e.className = ok ? "ok" : "mal"; }
+
+function conectar(){
+  if(!sala){ $("vistaCargando").innerHTML = "<p>Falta el código de la sala. Escanea otra vez el QR de la pantalla.</p>"; return; }
+  if(typeof Peer === "undefined"){ $("vistaCargando").innerHTML = "<p>No cargó la conexión. Revisa tu internet y recarga.</p>"; return; }
+  if(!peer || peer.destroyed){
+    peer = new Peer({ debug: 0 });
+    peer.on("open", abrir);
+    peer.on("error", err => { estado(err.type === "peer-unavailable" ? "No encuentro la pantalla…" : "Reconectando…"); programar(); });
+    peer.on("disconnected", () => { setTimeout(() => { try{ if(!peer.destroyed && peer.disconnected) peer.reconnect(); }catch(e){} }, 1000); });
+  } else if(peer.open){ abrir(); }
+  else if(peer.disconnected){ try{ peer.reconnect(); }catch(e){ try{ peer.destroy(); }catch(_){} peer = null; programar(); } }
+}
+function abrir(){
+  if(conn && conn.open) return;
+  try{ if(conn) conn.close(); }catch(e){}
+  const c = peer.connect(sala, { reliable: true });
+  conn = c;
+  clearTimeout(vigia);
+  vigia = setTimeout(() => { if(conn === c && !c.open){ try{ c.close(); }catch(e){} programar(); } }, 9000);
+  c.on("open", () => { clearTimeout(vigia); estado("Conectado ✅", true); c.send({ tipo: "hola", rol: ROL }); });
+  c.on("data", recibir);
+  c.on("close", () => { if(conn === c){ estado("Reconectando…"); programar(); } });
+  c.on("error", () => { if(conn === c) programar(); });
+}
+function programar(){ clearTimeout(reintento); reintento = setTimeout(conectar, 2500); }
+document.addEventListener("visibilitychange", () => { if(!document.hidden && !(conn && conn.open)) conectar(); });
+
+function recibir(d){
+  if(!d || d.tipo !== "boton") return;
+  E = d;
+  $("e0").textContent = E.equipos[0]; $("e1").textContent = E.equipos[1];
+  if(!E.boton) yoPresione = false;
+  pintar();
+}
+function pintar(){
+  $("vistaCargando").classList.add("oculto");
+  $("vistaEquipo").classList.toggle("oculto", miEquipo !== null);
+  $("vistaBoton").classList.toggle("oculto", miEquipo === null);
+  if(miEquipo === null || !E) return;
+  $("miEquipo").textContent = "Equipo: " + E.equipos[miEquipo];
+  $("boton").classList.toggle("azul", miEquipo === 1);
+  const b = $("boton"), m = $("msg");
+  m.className = "msg";
+  if(E.fase !== "juego"){ b.disabled = true; m.textContent = "Espera a que empiece el juego…"; }
+  else if(E.boton){
+    b.disabled = true;
+    const mio = yoPresione && E.boton.equipo === miEquipo && (E.boton.nombre || "") === ($("nombre").value.trim().slice(0,20));
+    if(mio){ m.textContent = "🎉 ¡Tú ganaste el botón!"; m.className = "msg gano"; }
+    else m.textContent = "Ganó: " + E.equipos[E.boton.equipo] + (E.boton.nombre ? " (" + E.boton.nombre + ")" : "");
+  } else { b.disabled = false; m.textContent = "¡Listo! Presiona cuando sepas la respuesta"; }
+}
+
+document.querySelectorAll("[data-eq]").forEach(b => b.addEventListener("click", () => {
+  miEquipo = Number(b.dataset.eq);
+  try{ sessionStorage.setItem("cien_eq", String(miEquipo)); sessionStorage.setItem("cien_nom", $("nombre").value.trim()); }catch(e){}
+  pintar();
+}));
+$("cambiar").addEventListener("click", () => { miEquipo = null; try{ sessionStorage.removeItem("cien_eq"); }catch(e){} pintar(); });
+$("boton").addEventListener("click", () => {
+  if(!(conn && conn.open)){ estado("Sin conexión…"); conectar(); return; }
+  if(navigator.vibrate) try{ navigator.vibrate(120); }catch(e){}
+  yoPresione = true;
+  conn.send({ tipo: "buzz", equipo: miEquipo, nombre: $("nombre").value.trim().slice(0,20) });
+});
+
+conectar();
+})();
+</script>
+</body>
+</html>

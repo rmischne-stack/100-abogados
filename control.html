@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#560769">
+<title>Control · 100 Abogados Dijeron MMI</title>
+<style>
+  :root{--azul:#560769;--azul3:#0750ED;--oro:#FFC000;--rojo:#F72C58;--verde:#00C638;--gris:#e7c6f5;--magenta:#F000B7;--cian:#00D9FF}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#2a0438 linear-gradient(#560769,#2a0438 40%,#1a0230) fixed;color:#fff;padding-bottom:40px}
+  .logo-cel{display:block;width:170px;margin:8px auto -4px;filter:drop-shadow(0 4px 8px #0008)}
+  .oculto{display:none !important}
+  .barra{position:sticky;top:0;z-index:5;background:#000c;backdrop-filter:blur(6px);padding:10px 14px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .barra .ok{color:#7dffa1}
+  .barra .mal{color:#ffb3b8}
+  main{padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+  .marcador{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+  .eq{background:linear-gradient(#0b3fd6,#06208a);border-color:var(--cian) !important;border-radius:12px;padding:8px;text-align:center;border:3px solid transparent}
+  .eq.boton{border-color:var(--oro);box-shadow:0 0 14px var(--oro)}
+  .eq .n{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eq .p{font-size:28px;font-weight:900;color:var(--oro)}
+  .pozo{background:linear-gradient(#a0129a,#4a0670);border:3px solid var(--oro);border-radius:12px;padding:6px 10px;text-align:center;min-width:84px}
+  .pozo .p{font-size:28px;font-weight:900;color:var(--oro)}
+  .pozo .l{font-size:10px;color:var(--gris);font-weight:700}
+  .ronda{font-size:13px;color:var(--gris);font-weight:700;text-align:center}
+  .ronda b{color:var(--oro)}
+  .pregunta{font-size:19px;font-weight:800;text-align:center;line-height:1.2}
+  .aviso-boton{background:linear-gradient(#ffd84d,#ffb000);color:#3b0a52;border-radius:14px;padding:12px;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .aviso-boton button{background:#2b1700;color:#fff;border:none;border-radius:10px;padding:10px 12px;font-weight:800;font-size:14px}
+  .ayuda{font-size:13px;color:var(--gris);font-weight:600;margin:0;text-align:center}
+  .respuestas{display:flex;flex-direction:column;gap:8px}
+  .resp{display:flex;align-items:center;gap:10px;width:100%;border:2px solid var(--cian);border-radius:999px;padding:12px 14px;font-size:17px;font-weight:800;text-align:left;background:linear-gradient(#2b6bff,#0839b8);color:#fff;box-shadow:0 4px 0 #0008,0 0 10px #00d9ff55}
+  .resp:active{transform:translateY(2px);box-shadow:0 2px 0 #0008}
+  .resp .num{background:#06208a;border:2px solid var(--cian);color:#fff;border-radius:50%;width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900}
+  .resp .t{flex:1}
+  .resp .pts{font-size:20px;color:var(--oro)}
+  .resp.hecha{background:linear-gradient(#b0129a,#6b0a7a);border-color:var(--magenta);color:#f6d6ff;box-shadow:none}
+  .resp.hecha .num{background:var(--verde);color:#fff}
+  .resp.hecha .pts{color:var(--oro)}
+  .btn{border:none;border-radius:999px;padding:16px 12px;font-size:17px;font-weight:900;color:#fff;background:url(img/btn-azul.png) center/100% 100% no-repeat;text-shadow:0 2px 0 #0008;width:100%;min-height:62px}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{opacity:.4}
+  .tache{background-image:url(img/btn-rojo.png);font-size:24px;padding:20px;min-height:78px}
+  .taches{display:flex;justify-content:center;gap:8px;min-height:34px}
+  .taches img{width:46px}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .verde{background-image:url(img/btn-verde.png)}
+  .magenta{background-image:url(img/btn-magenta.png)}
+  .oro{background-image:url(img/btn-magenta.png)}
+  .gris{background-image:url(img/btn-gris.png)}
+  .titulo-sec{font-size:13px;font-weight:800;color:var(--gris);text-transform:uppercase;letter-spacing:.06em;margin:6px 0 -4px}
+  details{background:#3a0a62cc;border:2px solid #ffffff22;border-radius:14px;padding:4px 12px 12px}
+  summary{font-weight:800;padding:10px 0;font-size:16px}
+  details .btn{margin-top:8px;font-size:15px;padding:12px}
+  .ajuste{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;margin-top:8px;font-weight:700;font-size:14px}
+  .ajuste button{border:none;border-radius:10px;padding:10px 12px;font-weight:900;background:#6b0a7a;color:#fff;font-size:15px}
+  .inicio{padding:24px 18px;text-align:center;display:flex;flex-direction:column;gap:14px}
+  .inicio h1{margin:0;font-size:26px;color:var(--oro)}
+  .inicio p{margin:0;color:#dbe4ff;font-weight:600}
+  .inicio input{font:inherit;font-size:17px;padding:12px;border-radius:999px;border:3px solid var(--magenta);background:#18043a;color:#fff;text-align:center;width:100%}
+  .cargando{padding:40px 20px;text-align:center;font-weight:700;color:#dbe4ff;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="barra"><span>🎤 Control</span><span id="estado" class="mal">Conectando…</span></div>
+
+<img class="logo-cel" src="img/logo-cel.png" alt="100 Abogados Dijeron">
+
+<div id="cargando" class="cargando">Conectando con la pantalla…<br><small>Asegúrate de que la pantalla del juego esté abierta en la compu.</small></div>
+
+<!-- Antes de empezar -->
+<section id="vistaInicio" class="inicio oculto">
+  <h1>¡Conectado! ✅</h1>
+  <p>Puedes cambiar los nombres de los equipos aquí:</p>
+  <input id="nom0" maxlength="24">
+  <input id="nom1" maxlength="24">
+  <button class="btn magenta" id="btnEmpezar">¡Empezar juego! ▶</button>
+  <p style="font-size:13px">Tip: da un clic en la pantalla de la compu para que se escuchen los sonidos.</p>
+</section>
+
+<!-- Juego -->
+<main id="vistaJuego" class="oculto">
+  <div class="marcador">
+    <div class="eq" id="eq0"><div class="n"></div><div class="p">0</div></div>
+    <div class="pozo"><div class="p" id="pozo">0</div><div class="l" id="pozoL">EN JUEGO</div></div>
+    <div class="eq" id="eq1"><div class="n"></div><div class="p">0</div></div>
+  </div>
+  <div class="ronda" id="ronda"></div>
+  <div class="pregunta" id="pregunta"></div>
+
+  <div class="aviso-boton oculto" id="avisoBoton"><span id="avisoBotonTxt"></span><button data-cmd="reiniciarBoton">Reiniciar botón</button></div>
+
+  <p class="ayuda">👇 Toca una respuesta para que aparezca en la pantalla</p>
+  <div class="respuestas" id="respuestas"></div>
+
+  <div class="taches" id="taches"></div>
+  <button class="btn tache" data-cmd="tache">✕ TACHE</button>
+  <button class="btn magenta" data-cmd="timer" id="btnTimer">⏱ Cronómetro 30 s</button>
+
+  <div class="titulo-sec">¿Quién se lleva los puntos?</div>
+  <div class="fila">
+    <button class="btn verde" id="dar0" data-cmd="otorgar" data-equipo="0"></button>
+    <button class="btn verde" id="dar1" data-cmd="otorgar" data-equipo="1"></button>
+  </div>
+
+  <div class="titulo-sec">Cambiar de pregunta</div>
+  <div class="fila">
+    <button class="btn gris" data-cmd="anterior">◀ Anterior</button>
+    <button class="btn" data-cmd="siguiente" id="btnSig">Siguiente ▶</button>
+  </div>
+
+  <details>
+    <summary>⚙️ Más opciones</summary>
+    <button class="btn gris" data-cmd="revelarTodas">👀 Mostrar las que faltan (sin puntos)</button>
+    <button class="btn gris" data-cmd="quitarTache">↩️ Quitar un tache</button>
+    <button class="btn gris" data-cmd="deshacerPuntos">↩️ Deshacer los puntos de esta ronda</button>
+    <button class="btn gris" data-cmd="reiniciarBoton">🔔 Reiniciar el botón</button>
+    <button class="btn gris" data-cmd="reiniciarRonda" data-confirmar="¿Reiniciar esta pregunta? Se esconden las respuestas y se quitan sus puntos.">🔄 Reiniciar esta pregunta</button>
+    <div class="titulo-sec" style="margin-top:14px">Corregir marcador</div>
+    <div class="ajuste"><span id="aj0"></span><button data-cmd="ajustar" data-equipo="0" data-valor="-10">−10</button><button data-cmd="ajustar" data-equipo="0" data-valor="10">+10</button></div>
+    <div class="ajuste"><span id="aj1"></span><button data-cmd="ajustar" data-equipo="1" data-valor="-10">−10</button><button data-cmd="ajustar" data-equipo="1" data-valor="10">+10</button></div>
+    <button class="btn oro" data-cmd="final" style="margin-top:14px">🏆 Terminar y ver ganador</button>
+    <button class="btn gris" data-cmd="volver">Volver al tablero</button>
+    <button class="btn gris" data-cmd="inicio">🏠 Pantalla de inicio</button>
+    <button class="btn gris" data-cmd="juegoNuevo" data-confirmar="¿Seguro? Se borra TODO el marcador y empieza desde la pregunta 1.">🗑️ Juego nuevo (borra marcador)</button>
+  </details>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+(function(){
+"use strict";
+const ROL = "control";
+const sala = new URLSearchParams(location.search).get("sala");
+const $ = id => document.getElementById(id);
+let peer = null, conn = null, reintento = null, vigia = null, E = null;
+
+function estado(txt, ok){ const e = $("estado"); e.textContent = txt; e.className = ok ? "ok" : "mal"; }
+
+// ---------- conexión ----------
+function conectar(){
+  if(!sala){ $("cargando").innerHTML = "Falta el código de la sala.<br>Escanea otra vez el QR del conductor en la pantalla."; estado("Sin sala"); return; }
+  if(typeof Peer === "undefined"){ $("cargando").innerHTML = "No cargó la conexión.<br>Revisa tu internet y recarga la página."; estado("Sin internet"); return; }
+  if(!peer || peer.destroyed){
+    peer = new Peer({ debug: 0 });
+    peer.on("open", abrir);
+    peer.on("error", err => {
+      if(err.type === "peer-unavailable") estado("No encuentro la pantalla…");
+      else estado("Reconectando…");
+      programar();
+    });
+    peer.on("disconnected", () => { setTimeout(() => { try{ if(!peer.destroyed && peer.disconnected) peer.reconnect(); }catch(e){} }, 1000); });
+  } else if(peer.open){ abrir(); }
+  else if(peer.disconnected){ try{ peer.reconnect(); }catch(e){ try{ peer.destroy(); }catch(_){} peer = null; programar(); } }
+}
+function abrir(){
+  if(conn && conn.open) return;
+  try{ if(conn) conn.close(); }catch(e){}
+  estado("Conectando…");
+  const c = peer.connect(sala, { reliable: true });
+  conn = c;
+  clearTimeout(vigia);
+  vigia = setTimeout(() => { if(conn === c && !c.open){ try{ c.close(); }catch(e){} programar(); } }, 9000);
+  c.on("open", () => { clearTimeout(vigia); estado("Conectado ✅", true); c.send({ tipo: "hola", rol: ROL }); });
+  c.on("data", recibir);
+  c.on("close", () => { if(conn === c){ estado("Se perdió la conexión, reconectando…"); programar(); } });
+  c.on("error", () => { if(conn === c) programar(); });
+}
+function programar(){ clearTimeout(reintento); reintento = setTimeout(conectar, 2500); }
+document.addEventListener("visibilitychange", () => { if(!document.hidden){ pedirPantallaEncendida(); if(!(conn && conn.open)) conectar(); } });
+
+function cmd(nombre, extra){
+  if(!(conn && conn.open)){ estado("Sin conexión, reintentando…"); conectar(); return; }
+  if(navigator.vibrate) try{ navigator.vibrate(30); }catch(e){}
+  conn.send(Object.assign({ tipo: "cmd", cmd: nombre }, extra || {}));
+}
+
+// mantener la pantalla del cel encendida
+let wake = null;
+async function pedirPantallaEncendida(){ try{ if("wakeLock" in navigator && !wake){ wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } }catch(e){} }
+document.addEventListener("click", pedirPantallaEncendida, { once: true });
+
+// ---------- pintar ----------
+function recibir(d){
+  if(!d || d.tipo !== "estado") return;
+  E = d;
+  $("cargando").classList.add("oculto");
+  $("vistaInicio").classList.toggle("oculto", E.fase !== "inicio");
+  $("vistaJuego").classList.toggle("oculto", E.fase === "inicio");
+
+  [0,1].forEach(t => {
+    if(document.activeElement !== $("nom" + t)) $("nom" + t).value = E.equipos[t].nombre;
+    const el = $("eq" + t);
+    el.querySelector(".n").textContent = E.equipos[t].nombre;
+    el.querySelector(".p").textContent = E.equipos[t].puntos;
+    el.classList.toggle("boton", !!(E.boton && E.boton.equipo === t));
+    $("aj" + t).textContent = E.equipos[t].nombre + ": " + E.equipos[t].puntos;
+    const dar = $("dar" + t);
+    dar.textContent = "✅ " + E.equipos[t].nombre + (E.otorgado === null ? " (+" + E.pozo + ")" : "");
+    dar.disabled = E.otorgado !== null;
+  });
+  if(E.otorgado !== null){ $("pozo").textContent = "+" + E.monto; $("pozoL").textContent = "DADOS"; }
+  else { $("pozo").textContent = E.pozo; $("pozoL").textContent = "EN JUEGO"; }
+
+  const m = E.mult === 2 ? " · <b>DOBLE ×2</b>" : E.mult === 3 ? " · <b>TRIPLE ×3</b>" : E.mult > 3 ? " · <b>×" + E.mult + "</b>" : "";
+  $("ronda").innerHTML = "Pregunta " + (E.ronda + 1) + " de " + E.total + m + (E.fase === "final" ? " · <b>🏆 mostrando ganador</b>" : "") + (E.botones ? " · 🔔 " + E.botones : "");
+  $("pregunta").textContent = E.pregunta;
+  $("btnSig").textContent = E.ronda < E.total - 1 ? "Siguiente ▶" : "🏆 Ver ganador";
+
+  const ab = $("avisoBoton");
+  if(E.boton){ $("avisoBotonTxt").textContent = "🔔 " + E.equipos[E.boton.equipo].nombre + (E.boton.nombre ? " · " + E.boton.nombre : ""); ab.classList.remove("oculto"); }
+  else ab.classList.add("oculto");
+
+  const cont = $("respuestas"); cont.innerHTML = "";
+  E.resp.forEach((a, i) => {
+    const b = document.createElement("button");
+    b.className = "resp" + (E.rev[i] ? " hecha" : "");
+    b.innerHTML = '<span class="num"></span><span class="t"></span><span class="pts"></span>';
+    b.querySelector(".num").textContent = E.rev[i] ? "✓" : (i + 1);
+    b.querySelector(".t").textContent = a.t;
+    b.querySelector(".pts").textContent = a.p;
+    b.addEventListener("click", () => {
+      if(E.rev[i]){ if(confirm("¿Volver a esconder “" + a.t + "”?")) cmd("ocultar", { i }); }
+      else cmd("revelar", { i });
+    });
+    cont.appendChild(b);
+  });
+  let th = ""; for(let i = 0; i < 3; i++) th += '<img src="img/strike-' + (i < E.taches ? "active" : "inactive") + '.png" alt="">'; $("taches").innerHTML = th;
+  $("btnTimer").textContent = E.timer ? "⏹ Detener cronómetro" : "⏱ Cronómetro " + (E.segundos || 30) + " s";
+}
+
+document.querySelectorAll("[data-cmd]").forEach(b => b.addEventListener("click", () => {
+  if(b.dataset.confirmar && !confirm(b.dataset.confirmar)) return;
+  const extra = {};
+  if(b.dataset.equipo !== undefined) extra.equipo = Number(b.dataset.equipo);
+  if(b.dataset.valor !== undefined) extra.valor = Number(b.dataset.valor);
+  cmd(b.dataset.cmd, extra);
+}));
+[0,1].forEach(t => $("nom" + t).addEventListener("change", e => cmd("nombre", { equipo: t, nombre: e.target.value })));
+$("btnEmpezar").addEventListener("click", () => {
+  [0,1].forEach(t => cmd("nombre", { equipo: t, nombre: $("nom" + t).value }));
+  cmd("empezar");
+});
+
+conectar();
+})();
+</script>
+</body>
+</html>
