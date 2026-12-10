@@ -35,6 +35,8 @@ function lev(a, b){
 function igual(a, b){
   if(a === b) return true;
   const L = Math.min(a.length, b.length);
+  // misma raíz: "trapear" / "trapeando", "cantarle" / "cantando"
+  if(L >= 5 && a.length >= 6 && b.length >= 6 && a.slice(0, 5) === b.slice(0, 5)) return true;
   if(L >= 8) return lev(a, b) <= 2;
   if(L >= 5) return lev(a, b) <= 1;
   return false;
@@ -58,13 +60,23 @@ function puntaje(entrada, forma){
   return 0;
 }
 // Devuelve {idx, puntos} de la mejor respuesta o {idx:-1}
+// palabras demasiado comunes para decidir solas
+const GENERICAS = new Set(["hacer", "tener", "poner", "tomar", "comer", "decir", "cosa", "gente", "todo", "todos", "nada", "otro", "otra", "mucho", "mucha", "bien", "cuando", "como", "donde", "porque", "para", "algo", "dar", "irse", "ir", "ver", "estar", "ser", "hay", "tiene", "hace"].map(raiz));
+// Palabras que solo aparecen en UNA respuesta de esa pregunta también cuentan solas
+// (así "unos chilaquiles" o "la letanía" pegan aunque no estén escritas exactas).
+function palabrasUnicas(respuestas){
+  const porResp = respuestas.map(r => { const set = new Set(); variantes(r).forEach(f => f.forEach(t => { if(t.length >= 4 && !GENERICAS.has(t)) set.add(t); })); return set; });
+  return porResp.map((set, i) => [...set].filter(t => porResp.every((otro, j) => j === i || ![...otro].some(o => igual(o, t)))));
+}
 function calificar(texto, respuestas){
   const entrada = fichas(texto);
+  const unicas = palabrasUnicas(respuestas);
   let mejor = { idx: -1, score: 0 };
   respuestas.forEach((r, i) => {
     let s = 0;
     variantes(r).forEach(f => { s = Math.max(s, puntaje(entrada, f)); });
-    if(s > mejor.score) mejor = { idx: i, score: s };
+    if(s === 0 && unicas[i].some(u => entrada.some(e => igual(e, u)))) s = 50;
+    if(s > mejor.score || (s === mejor.score && s > 0 && respuestas[i].p > respuestas[mejor.idx].p)) mejor = { idx: i, score: s };
   });
   return mejor;
 }

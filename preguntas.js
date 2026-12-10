@@ -32,7 +32,7 @@ window.JUEGO = {
       ["Los niños / la escuela", 6, "niños|hijos|llevar a los niños|escuela|dejar a los niños"],
       ["Se ponchó la llanta", 4, "llanta|ponchadura|se ponchó|ponchada|se descompuso el coche|el coche"],
     ]},
-    { p: "Algo que hace un godínez en cuanto llega a la oficina", r: [
+    { p: "Algo que haces en cuanto llegas a la oficina", r: [
       ["Servirse café", 32, "cafe|cafecito|tomar cafe|prepararse un cafe"],
       ["Checar entrada", 18, "checar|checador|registrarse|poner la huella|huella|marcar entrada"],
       ["Prender la compu", 15, "computadora|compu|prender la computadora|encender|laptop|pc"],
@@ -40,20 +40,10 @@ window.JUEGO = {
       ["Saludar", 10, "saludar a todos|dar los buenos dias|buenos dias|saluda"],
       ["Revisar el correo", 7, "correo|mail|email|correos|bandeja"],
     ]},
-    { p: "Menciona algo que se vende afuera del Metro", r: [
-      ["Tacos", 24, "taco|tacos de canasta|taquitos|tacos al pastor"],
-      ["Tamales / guajolotas", 18, "tamal|tamales|guajolota|torta de tamal"],
-      ["Dulces", 15, "dulce|chicles|chocolates|golosinas"],
-      ["Jugos / licuados", 11, "jugo|licuado|licuados|jugos de naranja"],
-      ["Fundas para celular", 10, "fundas|funda|accesorios de celular|micas|cargadores|audifonos"],
-      ["Elotes / esquites", 9, "elote|esquite|esquites|elotes"],
-      ["Paraguas", 6, "paragua|sombrilla|paraguas"],
-      ["Periódico", 4, "periodico|revistas|diario"],
-    ]},
     { p: "Algo que siempre dice un abogado", r: [
       ["\"Depende\"", 33, "depende|todo depende"],
       ["\"Con fundamento en…\"", 18, "con fundamento|fundamento|articulo|segun el articulo|la ley"],
-      ["\"Nos vemos en tribunales\"", 14, "tribunales|nos vemos en el juzgado|juzgado|lo demando|te demando|demanda"],
+      ["\"Lo checo y te digo\"", 14, "lo checo|lo reviso y te digo|te aviso|dejame checarlo|lo vemos|lo veo"],
       ["\"Hay que revisar el contrato\"", 11, "contrato|revisar|lo reviso|dejame revisarlo"],
       ["\"Son mis honorarios\"", 9, "honorarios|cobro|cuesta|mis honorarios"],
       ["\"Sin perjuicio de…\"", 7, "sin perjuicio|perjuicio|en su caso|a mayor abundamiento"],
@@ -170,23 +160,6 @@ window.JUEGO = {
       ["Leer", 7, "libro|periodico"],
       ["Maquillarse", 4, "maquillaje|pintarse"],
     ]},
-    { p: "Menciona algo que pides de comer cuando estás en la oficina", r: [
-      ["Tacos", 25, "taco|taquitos|tacos de guisado"],
-      ["Tortas", 20, "torta|torta de chilaquil"],
-      ["Comida corrida", 18, "comida corrida|fonda|menu del dia|corrida"],
-      ["Pizza", 14, "pizzas"],
-      ["Sushi", 9, "sushi|comida japonesa|comida china|china"],
-      ["Hamburguesa", 8, "hamburguesas|burger"],
-      ["Ensalada", 4, "ensaladas|algo ligero"],
-    ]},
-    { p: "Algo que hace la gente que llega tarde a una fiesta", r: [
-      ["Pedir disculpas", 28, "disculparse|perdon|disculpa|lo siento"],
-      ["Inventar una excusa", 24, "excusa|mentir|inventar|pretexto"],
-      ["Saludar a todos", 16, "saludar|saludo|dar besos"],
-      ["Buscar de comer", 12, "comer|buscar comida|preguntar si hay comida|servirse"],
-      ["Servirse un trago", 10, "trago|chela|tomar|beber|alcanzar a los demas"],
-      ["Echarle la culpa al tráfico", 6, "trafico|el trafico"],
-    ]},
     { p: "Menciona algo de la oficina que siempre falla", r: [
       ["La impresora", 38, "impresora|imprimir|tinta|copiadora|fotocopiadora"],
       ["El internet / Wi-Fi", 28, "internet|wifi|red|la red"],
@@ -213,6 +186,56 @@ window.JUEGO = {
 
     // ===== Preguntas que sí salieron en el programa (Televisa / TV Azteca) o en videos del programa.
     //       Las respuestas completas solo salen en video; estos puntos son estimados. =====
+    { p: "Además de azúcar, ¿con qué más endulzas?", r: [
+      ["Miel", 38, "miel de abeja|miel de maple|maple|agave|miel de agave"],
+      ["Splenda / sustituto", 25, "splenda|sustituto|edulcorante|sacarina|canderel|stevia"],
+      ["Piloncillo", 18, "piloncillo|panela"],
+      ["Leche condensada", 8, "lechera|condensada"],
+      ["Cajeta", 6, "cajeta|chocolate"],
+      ["Fruta", 5, "frutas|platano"],
+    ]},
+    { p: "¿Qué puede decir un letrero que empieza con la palabra \"Cuidado\"?", r: [
+      ["Cuidado con el perro", 40, "perro|perro bravo|con el perro"],
+      ["Cuidado piso mojado", 25, "piso mojado|mojado|piso resbaloso|resbaloso|resbala"],
+      ["Cuidado alto voltaje", 12, "voltaje|alta tension|electricidad|corriente|alto voltaje"],
+      ["Cuidado hombres trabajando", 10, "obras|trabajando|hombres trabajando|en construccion"],
+      ["Cuidado con el escalón", 8, "escalon|escalera|desnivel"],
+      ["Cuidado frágil", 5, "fragil|vidrio"],
+    ]},
+    { p: "Menciona un tipo de pegamento", r: [
+      ["Resistol", 35, "resistol|resistol 5000|pegamento blanco|blanco"],
+      ["Kola Loca", 25, "kola loca|kolaloca|cola loca|superglue|kola"],
+      ["Silicón", 18, "silicon|silicon caliente|pistola de silicon"],
+      ["Pritt / de barra", 12, "pritt|barra|lapiz adhesivo|pegamento de barra"],
+      ["Cinta / diurex", 6, "cinta|diurex|masking"],
+      ["Engrudo", 4, "engrudo"],
+    ]},
+    { p: "Menciona un cantante que es muy imitado", r: [
+      ["Juan Gabriel", 35, "juan gabriel|juanga|el divo de juarez"],
+      ["Luis Miguel", 22, "luis miguel|luismi|el sol"],
+      ["Vicente Fernández", 15, "vicente fernandez|chente|vicente"],
+      ["Elvis Presley", 10, "elvis|elvis presley"],
+      ["Michael Jackson", 8, "michael jackson|michael"],
+      ["Chayanne", 6, "chayan"],
+      ["Pedro Infante", 4, "pedro infante"],
+    ]},
+    { p: "¿Qué hace uno en un avión mientras viaja?", r: [
+      ["Dormir", 35, "dormirse|siesta|dormido"],
+      ["Ver una película", 20, "pelicula|peliculas|peli|pelis|ver la pantalla|series"],
+      ["Comer", 15, "comida|botana|cacahuates|tomar algo|beber"],
+      ["Ver por la ventana", 12, "ventana|ver las nubes|nubes|paisaje"],
+      ["Leer", 8, "libro|revista|lectura"],
+      ["Ir al baño", 6, "baño"],
+      ["Rezar", 4, "orar|rezar"],
+    ]},
+    { p: "¿Qué vuela en el cielo que no es un ave?", r: [
+      ["Avión", 40, "avion|aviones|avioneta|jet"],
+      ["Helicóptero", 20, "helicoptero"],
+      ["Papalote", 14, "papalote|cometa"],
+      ["Globo", 12, "globo aerostatico|globos"],
+      ["Dron", 8, "drones|drone"],
+      ["Insectos", 6, "mosca|abeja|mariposa|insecto|mosquito|murcielago"],
+    ]},
     { p: "¿Cómo detectas que no le caes bien a un gato?", r: [
       ["Te rasguña", 35, "rasguña|arañazo|te araña|araña|rasguño"],
       ["Te bufa", 22, "bufa|bufar|te sopla|hace pfff"],
@@ -501,6 +524,10 @@ window.JUEGO = {
     { p: "Una fruta que se pone en el ponche", r: [
       ["Guayaba", 35, "guayabas"], ["Tejocote", 25, "tejocotes"], ["Caña", 15, "caña de azucar|cañas"],
       ["Manzana", 10, "manzanas"], ["Ciruela pasa", 7, "ciruela|ciruelas|pasas"], ["Naranja", 5, "naranjas"],
+    ]},
+    { p: "Aroma de un limpiador para pisos", r: [
+      ["Lavanda", 45, "lavanda|lavanda fresca"], ["Pino", 20, "pinol|pino"], ["Limón", 12, "limon|citrico"],
+      ["Flores", 10, "floral|rosas"], ["Mar / brisa marina", 8, "mar|brisa|marina|oceano"], ["Canela", 5, "manzana canela|manzana"],
     ]},
     { p: "Un color de coche", r: [
       ["Blanco", 32, ""], ["Negro", 24, ""], ["Gris / plata", 18, "gris|plata|plateado"],
