@@ -10,9 +10,9 @@ const J = window.JUEGO, C = window.Califica;
 const $ = id => document.getElementById(id);
 
 // ---------- ajustes ----------
-const SEG_BOTON = 25, SEG_RESP = 35, SEG_DECIDIR = 20, SEG_ROBO = 45, SEG_FIN = 14, SEG_PRESENTAR = 5;
+const SEG_BOTON = 25, SEG_RESP = 35, SEG_DECIDIR = 15, SEG_ROBO = 45, SEG_FIN = 9, SEG_PRESENTAR = 4;
 const DR_SEG = [60, 75], DR_META = 200;
-const DURACIONES = [ { min: 15, n: 4 }, { min: 30, n: 8 }, { min: 45, n: 12 }, { min: 60, n: 16 } ];
+const DURACIONES = [ { min: 15, n: 6 }, { min: 30, n: 12 }, { min: 45, n: 18 }, { min: 60, n: 24 } ];
 const CLAVE = "mmi100_estado_v3", CLAVE_SALA = "mmi100_sala_v3", CLAVE_PIN = "mmi100_pin_v3";
 
 const PREG = J.preguntas.map(q => ({ p: q.p, r: q.r.slice(0, 8).map(a => ({ t: String(a[0]), p: Number(a[1]) || 0, a: a[2] || "" })) }));
