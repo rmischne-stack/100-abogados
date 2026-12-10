@@ -66,12 +66,12 @@
   /* ---------- JUEGO ---------- */
   #pantallaJuego .placa-mmi{top:14px;padding:8px 30px}
   #pantallaJuego .placa-mmi img{height:36px}
-  #pantallaJuego .logo{top:84px;height:200px}
+  #pantallaJuego .logo{top:66px;height:150px}
   .info-ronda{position:absolute;left:26px;top:20px;background:#1b0a4bcc;border:3px solid var(--cian);border-radius:999px;padding:6px 20px;font-size:24px;font-weight:700;box-shadow:0 0 12px #00d9ff66}
-  .mult{position:absolute;left:1270px;top:110px;width:200px;transform:rotate(8deg);filter:drop-shadow(0 8px 16px #000a);animation:latido 1.6s ease-in-out infinite}
+  .mult{position:absolute;left:1180px;top:70px;width:170px;transform:rotate(8deg);filter:drop-shadow(0 8px 16px #000a);animation:latido 1.6s ease-in-out infinite}
   @keyframes latido{50%{transform:rotate(8deg) scale(1.08)}}
 
-  .banner{position:absolute;left:300px;width:1320px;top:292px;height:118px;background:url(img/question-banner.png) center/100% 100% no-repeat;
+  .banner{position:absolute;left:300px;width:1320px;top:220px;height:112px;background:url(img/question-banner.png) center/100% 100% no-repeat;
     display:flex;align-items:center;justify-content:center;padding:0 70px;text-align:center}
   .banner .txt{font-size:48px;font-weight:700;line-height:1.05;text-shadow:0 3px 0 #0009}
   .rayos{position:absolute;top:50%;width:46px;height:60px;transform:translateY(-50%)}
@@ -79,8 +79,8 @@
   .rayos::before{top:6px;transform:rotate(-24deg)} .rayos i{top:26px} .rayos::after{top:46px;transform:rotate(24deg)}
   .rayos.izq{left:20px} .rayos.der{right:20px;transform:translateY(-50%) scaleX(-1)}
 
-  .marco{position:absolute;left:345px;width:1230px;top:415px;height:500px;background:url(img/board-frame.png) center/100% 100% no-repeat}
-  .tablero{position:absolute;left:418px;width:1084px;top:478px;height:374px;display:grid;grid-template-columns:1fr 1fr;
+  .marco{position:absolute;left:345px;width:1230px;top:410px;height:500px;background:url(img/board-frame.png) center/100% 100% no-repeat}
+  .tablero{position:absolute;left:418px;width:1084px;top:473px;height:374px;display:grid;grid-template-columns:1fr 1fr;
     grid-template-rows:repeat(4,1fr);grid-auto-flow:column;column-gap:22px;row-gap:10px}
   .casilla{--h:86px;perspective:1600px;cursor:pointer;height:var(--h);align-self:center}
   .casilla .interior{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
@@ -113,8 +113,8 @@
   .equipo.tiene-boton .eq-nombre{border-color:var(--oro);box-shadow:0 0 30px var(--oro)}
   .equipo.gana{animation:pulso .8s ease 3}
   @keyframes pulso{50%{transform:scale(1.12)}}
-  .buzzer-equipo{position:absolute;top:320px;width:190px;filter:drop-shadow(0 0 30px #fff8);animation:salta .5s cubic-bezier(.3,1.6,.6,1)}
-  .buzzer-equipo.e0{left:79px} .buzzer-equipo.e1{right:79px}
+  .buzzer-equipo{position:absolute;top:280px;width:180px;filter:drop-shadow(0 0 30px #fff8);animation:salta .5s cubic-bezier(.3,1.6,.6,1)}
+  .buzzer-equipo.e0{left:84px} .buzzer-equipo.e1{right:84px}
   @keyframes salta{from{transform:scale(.2) translateY(80px);opacity:0}}
   .quien-boton{position:absolute;top:705px;width:320px;text-align:center;font-size:30px;font-weight:700;color:var(--oro);text-shadow:0 3px 0 #000a}
   .quien-boton.e0{left:14px} .quien-boton.e1{right:14px}
@@ -176,12 +176,80 @@
   @keyframes flota2{50%{transform:translateY(-14px) rotate(3deg)}}
   .confeti{position:absolute;top:-40px;width:18px;height:30px;animation:cae linear infinite;border-radius:3px}
   @keyframes cae{to{transform:translateY(1180px) rotate(720deg)}}
+
+  /* ---------- v3 ---------- */
+  .estado{position:absolute;left:330px;width:1260px;top:340px;height:62px;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;
+    background:#1b0a4bd9;border:3px solid var(--cian);border-radius:999px;font-size:28px;font-weight:600;box-shadow:0 0 16px #00d9ff66;padding:0 26px;white-space:nowrap;overflow:hidden}
+  .estado b{color:var(--oro)}
+  .estado .dijo{background:#ffffff1c;border-radius:999px;padding:2px 14px}
+  .estado .dijo.bien{color:#8dffb0} .estado .dijo.mal{color:#ffb3c4}
+  .quien{position:absolute;top:705px;width:320px;text-align:center;font-size:26px;font-weight:700;color:#f3dcff;text-shadow:0 3px 0 #000a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #quien0{left:14px} #quien1{right:14px}
+  .quien.habla{color:var(--oro);font-size:32px;animation:latido2 1.2s ease-in-out infinite}
+  @keyframes latido2{50%{transform:scale(1.06)}}
+  .equipo.activo .eq-nombre{border-color:var(--oro);box-shadow:0 0 30px var(--oro)}
+  .equipo.activo{transform:scale(1.05)}
+  .anuncio{position:absolute;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;background:#16002acc;pointer-events:none}
+  .anuncio-caja{background:linear-gradient(#a0129a,#4a0670);border:8px solid var(--oro);border-radius:48px;padding:40px 80px;text-align:center;box-shadow:0 0 80px #ffc00088;animation:golpe2 .5s cubic-bezier(.3,1.6,.6,1);max-width:1700px}
+  @keyframes golpe2{from{transform:scale(.4);opacity:0}}
+  .a-tit{font-size:110px;font-weight:700;color:var(--oro);text-shadow:0 8px 0 #4a0050;line-height:1.05}
+  .a-sub{font-size:64px;font-weight:700;margin-top:16px;text-shadow:0 4px 0 #0008}
+  .anuncio.pareja .a-sub{font-size:84px}
+  .anuncio.robo .anuncio-caja{background:linear-gradient(#c4123a,#5a0620)}
+  .pausa-aviso{position:absolute;left:50%;top:420px;transform:translateX(-50%);z-index:58;background:#000d;border:6px solid var(--oro);border-radius:40px;padding:30px 70px;font-size:80px;font-weight:700}
+
+  /* lobby */
+  #pantallaLobby .placa-mmi{top:20px}
+  #pantallaLobby .logo{top:96px;height:230px}
+  .lobby-grid{position:absolute;left:70px;right:70px;top:345px;height:560px;display:grid;grid-template-columns:430px 1fr 470px;gap:28px}
+  .paso{position:absolute;top:-22px;left:22px;background:var(--magenta);border:4px solid #fff;border-radius:999px;padding:2px 20px;font-size:26px;font-weight:700;box-shadow:0 4px 0 #0006}
+  .tarjeta{position:relative;justify-content:flex-start;min-height:0;padding-top:34px}
+  .qr-grande{width:330px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-height:390px;overflow:hidden}
+  .chip{background:#ffffff22;border:2px solid #ffffff55;border-radius:999px;padding:6px 18px;font-size:26px;font-weight:600}
+  .chip.off{opacity:.45}
+  .vacio{font-size:30px;color:#f3dcffaa}
+  #listaJug{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%}
+  #listaJug .todos{grid-column:1/3}
+  .col-eq h3{margin:0 0 10px;font-size:32px;color:var(--oro);text-align:center}
+  .col-eq.e0 .chip{background:#e3262f55;border-color:#ff6b73}
+  .col-eq.e1 .chip{background:#0750ed66;border-color:var(--cian)}
+  .durs{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+  .dur{border:4px solid #ffffff44;background:#ffffff14;color:#fff;border-radius:22px;font-size:34px;font-weight:700;padding:12px 0}
+  .dur.activo{background:var(--magenta);border-color:var(--oro);box-shadow:0 0 18px var(--magenta)}
+  #durTxt{font-size:24px;color:var(--oro)}
+  .tarjeta input{font-size:28px;padding:8px 14px}
+  .botones-lobby{position:absolute;left:0;right:0;top:930px;display:flex;justify-content:center;gap:40px}
+  .botones-lobby .btn-img{height:110px;font-size:46px;min-width:520px}
+  .btn-conductora{position:absolute;left:24px;top:950px;font-size:28px;height:96px;min-width:0;padding:0 40px;z-index:3}
+
+  /* dinero rápido */
+  #pantallaDinero .logo{top:40px;height:150px}
+  .dr-titulo{position:absolute;left:0;right:0;top:196px;text-align:center;font-size:58px;font-weight:700;color:var(--oro);text-shadow:0 5px 0 #4a0050}
+  .dr-msg{position:absolute;left:260px;right:260px;top:276px;min-height:70px;text-align:center;font-size:32px;font-weight:600;background:#1b0a4bd9;border:3px solid var(--cian);border-radius:30px;padding:10px 24px}
+  .dr-msg b{color:var(--oro)}
+  .dr-marco{position:absolute;left:345px;width:1230px;top:380px;height:560px;background:url(img/board-frame.png) center/100% 100% no-repeat}
+  .dr-nombres{position:absolute;left:430px;width:1060px;top:440px;display:grid;grid-template-columns:1fr 1fr;gap:30px;text-align:center;font-size:34px;font-weight:700;color:var(--cian)}
+  #drTablero{position:absolute;left:430px;width:1060px;top:495px;display:flex;flex-direction:column;gap:12px}
+  .dr-fila{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .dr-celda{height:66px;border-radius:999px;background:linear-gradient(#b0129a,#6b0a7a);border:3px solid var(--magenta);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 28px;font-size:32px;font-weight:700;text-transform:uppercase;overflow:hidden;animation:golpe .35s ease}
+  .dr-celda .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dr-celda .p{background:var(--oro);color:#3b0a52;border-radius:999px;min-width:84px;height:52px;display:flex;align-items:center;justify-content:center;font-size:34px}
+  .dr-celda.tapada{background:linear-gradient(#2b6bff,#0839b8);border-color:var(--cian);animation:none}
+  .dr-celda.tapada .p{background:#06208a}
+  .dr-total{position:absolute;left:810px;top:925px;width:300px;height:150px;background:url(img/round-score.png) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .dr-total .n{font-size:80px;font-weight:700;color:var(--oro);line-height:1;text-shadow:0 4px 0 #6b2c00}
+  .dr-total .l{font-size:20px;font-weight:600}
+  .dr-total.meta .n{color:#6dff9a}
+  .dr-timer{position:absolute;left:1190px;top:945px;width:300px;height:120px;background:url(img/timer.png) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:flex-end;padding-right:50px;font-size:60px;font-weight:700}
+  #finalSub{position:absolute;left:0;right:0;top:880px;text-align:center;font-size:44px;font-weight:700;text-shadow:0 4px 0 #0009}
+  .menu-botones .btn-img{font-size:26px;height:80px}
+  .btn-rojo-grande{height:96px !important;font-size:34px !important;grid-column:1/3}
+  .teclado-caja input{width:900px;font:inherit;font-size:44px;padding:16px 26px;border-radius:999px;border:4px solid var(--magenta);background:#18043a;color:#fff;text-align:center}
 </style>
 </head>
 <body>
 <div id="escenario">
-
-  <!-- decoración fija -->
   <img class="deco" src="img/star.png" alt="" style="left:40px;top:70px;width:230px">
   <img class="deco" src="img/pinata.png" alt="" style="right:40px;top:40px;width:250px">
   <img class="deco" src="img/pine.png" alt="" style="left:-40px;top:880px;width:330px">
@@ -190,33 +258,42 @@
   <img class="deco" src="img/pine.png" alt="" style="right:-40px;top:880px;width:330px;transform:scaleX(-1)">
   <img class="deco" src="img/gifts1.png" alt="" style="right:-6px;top:850px;width:210px">
 
-  <!-- ===================== INICIO ===================== -->
-  <section id="pantallaInicio">
+  <!-- ===================== LOBBY ===================== -->
+  <section id="pantallaLobby">
     <div class="placa-mmi"><img src="img/mmi.png" alt="MMI · Manzanarez Mischne Abogados"></div>
     <img class="logo" src="img/game-logo.png" alt="100 Abogados Dijeron · Edición Navideña MMI">
-    <div class="inicio-grid">
+    <button class="btn-img b-azul btn-conductora" id="btnConductora">🎤 Soy la conductora</button>
+    <div class="lobby-grid">
       <div class="tarjeta">
-        <h2>1 · Equipos</h2>
-        <p>Escribe los nombres:</p>
-        <input id="nom0" maxlength="24" aria-label="Nombre del equipo 1">
-        <input id="nom1" maxlength="24" aria-label="Nombre del equipo 2">
-        <button class="btn-img b-gris btn-chico oculto" id="btnReiniciarMarcador">Borrar marcador</button>
+        <span class="paso">Paso 1</span>
+        <h2>📱 ¡Escanea para jugar!</h2>
+        <div class="qr qr-grande qr-jugar"></div>
+        <p>Abre la cámara del cel, apunta aquí y escribe tu nombre</p>
       </div>
       <div class="tarjeta">
-        <h2>2 · Conductor(a)</h2>
-        <p>Abre el código y escanéalo con <u>tu</u> celular para controlar el juego.</p>
-        <button class="btn-img b-azul" id="btnQrControl">📱 Mi QR de control</button>
-        <p id="estadoControl" class="estado-control">Ningún celular de control conectado</p>
+        <span class="paso">Paso 2</span>
+        <h2 id="cuantos">Todavía no entra nadie</h2>
+        <div id="listaJug"></div>
       </div>
       <div class="tarjeta">
-        <h2>3 · Botón (opcional)</h2>
-        <div id="qrBotonInicio" class="qr"></div>
-        <p>Jugadores: escaneen para tener el botón en su cel</p>
-        <p id="estadoBotones" class="estado-control"></p>
+        <span class="paso">Paso 3</span>
+        <h2>⏱ ¿Cuánto dura el juego?</h2>
+        <div class="durs">
+          <button class="dur" data-host="duracion" data-min="15">15 min</button>
+          <button class="dur" data-host="duracion" data-min="30">30 min</button>
+          <button class="dur" data-host="duracion" data-min="45">45 min</button>
+          <button class="dur" data-host="duracion" data-min="60">1 hora</button>
+        </div>
+        <p id="durTxt"></p>
+        <p style="margin-top:6px">Nombres de los equipos:</p>
+        <input id="nom0" maxlength="22" aria-label="Nombre del equipo 1">
+        <input id="nom1" maxlength="22" aria-label="Nombre del equipo 2">
       </div>
     </div>
-    <button class="btn-img b-magenta" id="btnEmpezar">¡Empezar juego!</button>
-    <p class="ayuda-teclas">¿Sin celular? También se juega con mouse y teclado. Presiona <kbd>H</kbd> para ver las teclas.</p>
+    <div class="botones-lobby">
+      <button class="btn-img b-azul" id="btnSortear" data-host="sortear">🎲 Sortear equipos</button>
+      <button class="btn-img b-magenta" data-host="empezar">▶ ¡Empezar juego!</button>
+    </div>
   </section>
 
   <!-- ===================== JUEGO ===================== -->
@@ -225,25 +302,34 @@
     <img class="logo" src="img/game-logo.png" alt="100 Abogados Dijeron">
     <div class="info-ronda" id="rondaInfo"></div>
     <img class="mult oculto" id="multImg" alt="">
-
     <div class="banner"><span class="rayos izq"><i></i></span><div class="txt" id="pregunta"></div><span class="rayos der"><i></i></span></div>
-
+    <div class="estado" id="estado"></div>
     <div class="equipo" id="eq0"><div class="eq-nombre"></div><div class="eq-panel"><span class="led">0</span></div></div>
     <div class="equipo" id="eq1"><div class="eq-nombre"></div><div class="eq-panel"><span class="led">0</span></div></div>
+    <div class="quien" id="quien0"></div><div class="quien" id="quien1"></div>
     <img class="buzzer-equipo oculto" id="buzzerImg" alt="">
-    <div class="quien-boton oculto" id="quienBoton"></div>
-
     <div class="marco"></div>
     <div class="tablero" id="tablero"></div>
-
     <div class="taches" id="taches"></div>
     <div class="rayitos izq"><i></i><i></i><i></i></div>
     <div class="pozo"><div class="n" id="pozo">0</div><div class="l" id="pozoLabel">en juego</div></div>
     <div class="rayitos der"><i></i><i></i><i></i></div>
-    <div class="timer inactivo" id="timer" title="Clic o tecla T: cronómetro de 30 s">:30</div>
+    <div class="timer inactivo" id="timer">:--</div>
+    <button class="btn-engrane" id="btnMenu" title="Menú (tecla M)">⚙</button>
+    <div class="esquina-qr"><span>¿Llegaste tarde?<br>Escanea →</span><div class="qr qr-jugar"></div></div>
+  </section>
 
-    <button class="btn-engrane" id="btnMenu" title="Menú (H)">⚙</button>
-    <div class="esquina-qr"><span>Botón para<br>jugadores →</span><div class="qr" id="qrBotonMini"></div></div>
+  <!-- ===================== DINERO RÁPIDO ===================== -->
+  <section id="pantallaDinero" class="oculto">
+    <img class="logo" src="img/game-logo.png" alt="100 Abogados Dijeron">
+    <div class="dr-titulo">💰 DINERO RÁPIDO · <span id="drEquipo"></span></div>
+    <div class="dr-msg" id="drMsg"></div>
+    <div class="dr-marco"></div>
+    <div class="dr-nombres"><div id="drNom0"></div><div id="drNom1"></div></div>
+    <div id="drTablero"></div>
+    <div class="dr-total" id="drTotalCaja"><div class="n" id="drTotal">0</div><div class="l">de 200 puntos</div></div>
+    <div class="dr-timer" id="drTimer"></div>
+    <button class="btn-engrane" id="btnMenu2" title="Menú (tecla M)">⚙</button>
   </section>
 
   <!-- ===================== FINAL ===================== -->
@@ -254,20 +340,22 @@
     <img class="trofeo" src="img/trophy.png" alt="Trofeo">
     <h1 id="textoGanador"></h1>
     <div class="marcador-final" id="marcadorFinal"></div>
-    <button class="btn-img b-azul btn-chico" id="btnVolverJuego">Volver al tablero</button>
+    <div id="finalSub"></div>
+    <button class="btn-engrane" data-abrir-menu style="z-index:5" onclick="document.getElementById('modalMenu').classList.remove('oculto')">⚙</button>
   </section>
 
-  <!-- ===================== OVERLAYS ===================== -->
+  <!-- ===================== AVISOS ===================== -->
   <div id="overlayTache" class="overlay-tache oculto"></div>
+  <div id="anuncio" class="anuncio oculto"></div>
+  <div id="pausaAviso" class="pausa-aviso oculto">⏸ Pausa</div>
   <div id="avisoSonido" class="aviso-sonido oculto">🔇 Clic aquí para activar el sonido</div>
 
-  <div id="modalQr" class="modal oculto">
+  <div id="modalConductora" class="modal oculto">
     <div class="modal-caja">
-      <h2>QR del conductor(a)</h2>
-      <div id="qrControl" class="qr"></div>
-      <p>Escanéalo solo tú. Cuando tu cel diga “Conectado ✅”, cierra esta ventana.</p>
-      <p id="estadoControlModal" class="estado-control"></p>
-      <button class="btn-img b-magenta btn-chico" data-cerrar>Cerrar</button>
+      <h2>🎤 Conductora: escanea este código</h2>
+      <div id="qrConductora" class="qr" style="width:420px"></div>
+      <p>Desde tu cel podrás jugar <b>y</b> manejar el juego.<br>No verás ninguna respuesta. 🙈</p>
+      <button class="btn-img b-magenta btn-chico" data-cerrar>Listo, cerrar</button>
     </div>
   </div>
 
@@ -275,491 +363,36 @@
     <div class="modal-caja">
       <h2>Menú</h2>
       <div class="menu-botones">
-        <button class="btn-img b-azul" id="mQr">📱 QR del conductor</button>
+        <button class="btn-img b-azul" data-host="pausa">⏸ Pausa / Seguir</button>
+        <button class="btn-img b-azul" data-host="saltar">⏭ Saltar pregunta</button>
+        <button class="btn-img b-verde" data-host="siEra">😅 ¡Esa sí era!</button>
+        <button class="btn-img b-gris" data-host="noEra">🙅 Esa no era</button>
+        <button class="btn-img b-magenta" data-host="dinero">💰 Ir a Dinero Rápido</button>
+        <button class="btn-img b-magenta" data-host="drEmpezar">▶ Empezar turno (Dinero Rápido)</button>
         <button class="btn-img b-azul" id="mPantalla">⛶ Pantalla completa</button>
-        <button class="btn-img b-azul" id="mInicio">🏠 Pantalla de inicio</button>
-        <button class="btn-img b-magenta" id="mFinal">🏆 Ver ganador</button>
+        <button class="btn-img b-azul" data-host="terminar" data-confirmar="¿Terminar el juego y ver al ganador?">🏁 Terminar y ver ganador</button>
+        <button class="btn-img b-rojo btn-rojo-grande" data-host="reiniciar" data-confirmar="¿Reiniciar el juego desde el principio? Los equipos se quedan igual.">🔄 Reiniciar juego</button>
       </div>
-      <table class="tabla-teclas">
-        <tr><td><kbd>1</kbd>…<kbd>8</kbd> o clic</td><td>Revelar respuesta</td></tr>
-        <tr><td><kbd>X</kbd> / <kbd>Z</kbd></td><td>Tache ❌ / quitar un tache</td></tr>
-        <tr><td><kbd>Q</kbd> / <kbd>P</kbd></td><td>Dar los puntos al equipo de la izquierda / derecha</td></tr>
-        <tr><td><kbd>U</kbd></td><td>Deshacer los puntos dados</td></tr>
-        <tr><td><kbd>R</kbd></td><td>Revelar las que faltan (sin puntos)</td></tr>
-        <tr><td><kbd>T</kbd></td><td>Cronómetro de 30 segundos (otra vez = detener)</td></tr>
-        <tr><td><kbd>B</kbd></td><td>Reiniciar el botón</td></tr>
-        <tr><td><kbd>→</kbd> / <kbd>←</kbd></td><td>Siguiente / anterior pregunta</td></tr>
-        <tr><td><kbd>F</kbd></td><td>Pantalla completa</td></tr>
-      </table>
+      <p style="font-size:20px">Teclas: <kbd>Enter</kbd> escribir respuesta en la compu · <kbd>A</kbd>/<kbd>L</kbd> botón equipo 1/2 · <kbd>Espacio</kbd> pausa · <kbd>F</kbd> pantalla completa</p>
+      <button class="btn-img b-gris btn-chico" data-host="borrarTodo" data-confirmar="¿Borrar TODO, incluyendo a los jugadores? Tendrán que escanear otra vez.">🗑 Borrar todo (jugadores también)</button>
       <button class="btn-img b-magenta btn-chico" data-cerrar>Cerrar</button>
     </div>
+  </div>
+
+  <div id="modalTeclado" class="modal oculto">
+    <form class="modal-caja teclado-caja" id="formTeclado">
+      <h2>⌨️ Escribe la respuesta (para quien le toca)</h2>
+      <input id="inTeclado" autocomplete="off" placeholder="Lo que dijo…">
+      <button class="btn-img b-magenta btn-chico" type="submit">Enviar</button>
+    </form>
   </div>
 </div>
 <div id="conexion" class="conexion"></div>
 
-<!-- Librerías (se cargan de internet) -->
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<!-- Tus preguntas -->
 <script src="preguntas.js"></script>
-
-<script>
-(function(){
-"use strict";
-const J = window.JUEGO;
-if(!J || !J.rondas || !J.rondas.length){
-  document.body.innerHTML = '<h1 style="padding:5vw;font-family:sans-serif;color:#fff">⚠️ Hay un error en el archivo preguntas.js (¿falta una coma o unas comillas?). Revísalo.</h1>';
-  return;
-}
-const RONDAS = J.rondas.map(r => ({
-  pregunta: r.pregunta,
-  mult: Number(r.multiplicador) || 1,
-  resp: (r.respuestas || []).slice(0, 8).map(a => ({ t: String(a[0]), p: Number(a[1]) || 0 }))
-}));
-const SEGUNDOS = Number(J.segundosCronometro) || 30;
-const CLAVE_ESTADO = "cien_abogados_mmi_estado_v1";
-const CLAVE_SALA = "cien_abogados_mmi_sala_v1";
-const $ = id => document.getElementById(id);
-
-// ---------------- escalar el escenario 1920×1080 ----------------
-function escalar(){
-  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
-  $("escenario").style.transform = "scale(" + s + ") translate(-50%,-50%)";
-}
-addEventListener("resize", escalar); escalar();
-
-// ---------------- almacenamiento seguro ----------------
-function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
-function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
-function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
-
-// ---------------- estado ----------------
-function rondaNueva(n){ return { rev: RONDAS[n].resp.map(() => 0), taches: 0, otorgado: null, monto: 0 }; }
-function estadoNuevo(){
-  return {
-    fase: "inicio",
-    equipos: [{ nombre: J.equipos[0] || "Equipo 1", puntos: 0 }, { nombre: J.equipos[1] || "Equipo 2", puntos: 0 }],
-    ronda: 0, r: rondaNueva(0), hist: {}, boton: null
-  };
-}
-let S = estadoNuevo();
-try{
-  const g = JSON.parse(lsGet(CLAVE_ESTADO) || "null");
-  if(g && g.equipos && g.r && RONDAS[g.ronda] && g.r.rev.length === RONDAS[g.ronda].resp.length){
-    S = g; S.fase = "inicio"; S.boton = null;
-  }
-}catch(e){}
-function guardar(){ lsSet(CLAVE_ESTADO, JSON.stringify(S)); }
-
-function pozo(){
-  if(S.r.otorgado !== null) return 0;
-  const R = RONDAS[S.ronda];
-  let s = 0; S.r.rev.forEach((v,i) => { if(v === 1) s += R.resp[i].p; });
-  return s * R.mult;
-}
-
-// ---------------- cronómetro (no se guarda) ----------------
-let finTimer = null, intervaloTimer = null;
-function restante(){ return finTimer ? Math.max(0, Math.ceil((finTimer - Date.now()) / 1000)) : null; }
-function tickTimer(){
-  const r = restante(), el = $("timer");
-  if(r === null){ el.textContent = ":" + String(SEGUNDOS).padStart(2,"0"); el.className = "timer inactivo"; return; }
-  el.textContent = ":" + String(r).padStart(2,"0");
-  el.className = "timer" + (r <= 5 ? " urgente" : "");
-  if(r > 0 && r <= 5 && r !== tickTimer.ultimo) tono(880, 0, .08, "square", .15);
-  tickTimer.ultimo = r;
-  if(r === 0){ clearInterval(intervaloTimer); intervaloTimer = null; finTimer = null; sonido.tache(); el.textContent = ":00"; el.className = "timer urgente"; setTimeout(() => { if(!finTimer) tickTimer(); }, 2500); enviarATodos(); }
-}
-
-// ---------------- sonidos (sin archivos) ----------------
-let actx = null;
-function audio(){
-  if(!actx){ try{ actx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } }
-  if(actx.state === "suspended"){ actx.resume().then(revisarSonido).catch(()=>{}); }
-  return actx;
-}
-function revisarSonido(){ $("avisoSonido").classList.toggle("oculto", !!(actx && actx.state === "running")); }
-document.addEventListener("pointerdown", () => { audio(); setTimeout(revisarSonido, 200); });
-document.addEventListener("keydown", () => { audio(); setTimeout(revisarSonido, 200); });
-function tono(f, ini, dur, tipo, vol){
-  const c = audio(); if(!c) return;
-  const o = c.createOscillator(), g = c.createGain();
-  o.type = tipo || "sine"; o.frequency.value = f;
-  const t = c.currentTime + ini;
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol || 0.3, t + 0.02);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
-}
-const sonido = {
-  ding(){ tono(880,0,.35,"sine",.35); tono(1320,.12,.55,"sine",.3); },
-  tache(){ tono(98,0,.8,"sawtooth",.35); tono(104,0,.8,"square",.18); },
-  boton(){ tono(660,0,.15,"square",.22); tono(990,.15,.35,"square",.22); },
-  premio(){ [523,659,784,1047].forEach((f,i) => tono(f, i*.1, .45, "triangle", .3)); },
-  final(){ [523,523,523,659,784,659,784,1047].forEach((f,i) => tono(f, i*.16, .3, "triangle", .3)); },
-  campana(){ [1568,1319,1568,2093].forEach((f,i) => tono(f, i*.09, .5, "sine", .18)); }
-};
-
-// ---------------- acciones del juego ----------------
-let recienRevelada = -1;
-const ACCIONES = {
-  empezar(){ leerNombres(); S.fase = "juego"; sonido.campana(); },
-  revelar(d){
-    const i = Number(d.i);
-    if(S.fase !== "juego" || !(i >= 0 && i < S.r.rev.length) || S.r.rev[i] !== 0) return;
-    S.r.rev[i] = (S.r.otorgado === null) ? 1 : 2;
-    recienRevelada = i;
-    sonido.ding();
-  },
-  ocultar(d){ const i = Number(d.i); if(i >= 0 && i < S.r.rev.length) S.r.rev[i] = 0; },
-  tache(){
-    if(S.fase !== "juego") return;
-    if(S.r.taches < 3){ S.r.taches++; mostrarTaches(S.r.taches); } else { mostrarTaches(1); }
-    sonido.tache(); detenerTimer();
-  },
-  quitarTache(){ if(S.r.taches > 0) S.r.taches--; },
-  otorgar(d){
-    const t = Number(d.equipo);
-    if(S.r.otorgado !== null || !(t === 0 || t === 1)) return;
-    const p = pozo();
-    S.equipos[t].puntos += p; S.r.otorgado = t; S.r.monto = p;
-    sonido.premio(); animarPuntos(t, p); detenerTimer();
-  },
-  deshacerPuntos(){
-    if(S.r.otorgado === null) return;
-    S.equipos[S.r.otorgado].puntos -= S.r.monto;
-    S.r.otorgado = null; S.r.monto = 0;
-  },
-  revelarTodas(){
-    let alguna = false;
-    S.r.rev = S.r.rev.map(v => { if(v === 0){ alguna = true; return 2; } return v; });
-    if(alguna) sonido.ding();
-  },
-  reiniciarRonda(){
-    if(S.r.otorgado !== null) ACCIONES.deshacerPuntos();
-    S.r = rondaNueva(S.ronda); S.boton = null; detenerTimer();
-  },
-  ir(d){
-    const n = Number(d.n);
-    if(!(n >= 0 && n < RONDAS.length) || n === S.ronda) return;
-    S.hist[S.ronda] = S.r;
-    const h = S.hist[n];
-    S.r = (h && h.rev && h.rev.length === RONDAS[n].resp.length) ? h : rondaNueva(n);
-    S.ronda = n; S.boton = null; S.fase = "juego"; detenerTimer();
-  },
-  siguiente(){ if(S.ronda < RONDAS.length - 1) ACCIONES.ir({ n: S.ronda + 1 }); else ACCIONES.final(); },
-  anterior(){ if(S.fase === "final") S.fase = "juego"; else if(S.ronda > 0) ACCIONES.ir({ n: S.ronda - 1 }); },
-  ajustar(d){ const t = Number(d.equipo), v = Number(d.valor) || 0; if(t === 0 || t === 1) S.equipos[t].puntos += v; },
-  nombre(d){
-    const t = Number(d.equipo);
-    if((t === 0 || t === 1) && typeof d.nombre === "string" && d.nombre.trim()){
-      S.equipos[t].nombre = d.nombre.trim().slice(0, 24);
-      $("nom" + t).value = S.equipos[t].nombre;
-    }
-  },
-  reiniciarBoton(){ S.boton = null; },
-  timer(){
-    if(finTimer){ detenerTimer(); return; }
-    finTimer = Date.now() + SEGUNDOS * 1000; tickTimer.ultimo = null;
-    clearInterval(intervaloTimer); intervaloTimer = setInterval(tickTimer, 200); tickTimer();
-    tono(1200, 0, .12, "square", .15);
-  },
-  final(){ S.fase = "final"; sonido.final(); detenerTimer(); },
-  volver(){ S.fase = "juego"; },
-  inicio(){ S.fase = "inicio"; detenerTimer(); },
-  juegoNuevo(){
-    const nombres = S.equipos.map(e => e.nombre);
-    S = estadoNuevo(); S.equipos[0].nombre = nombres[0]; S.equipos[1].nombre = nombres[1]; detenerTimer();
-  },
-  botonPresionado(d){
-    if(S.fase !== "juego" || S.boton) return;
-    const t = Number(d.equipo);
-    if(!(t === 0 || t === 1)) return;
-    S.boton = { equipo: t, nombre: String(d.nombre || "").slice(0, 20) };
-    sonido.boton();
-  }
-};
-function detenerTimer(){ finTimer = null; clearInterval(intervaloTimer); intervaloTimer = null; tickTimer(); }
-function hacer(accion, datos){
-  if(!ACCIONES[accion]) return;
-  ACCIONES[accion](datos || {});
-  guardar(); pintar(); enviarATodos();
-}
-function leerNombres(){
-  [0,1].forEach(t => { const v = $("nom" + t).value.trim(); if(v) S.equipos[t].nombre = v.slice(0, 24); });
-}
-
-// ---------------- pintar ----------------
-function ajustarTexto(el, max, min){
-  // reduce la letra hasta que quepa en su espacio (y permite 2 renglones si hace falta)
-  let s = max; el.style.whiteSpace = "nowrap"; el.style.fontSize = s + "px";
-  while(el.scrollWidth > el.clientWidth && s > min){ s -= 2; el.style.fontSize = s + "px"; }
-  if(el.scrollWidth > el.clientWidth){ el.style.whiteSpace = "normal"; s = Math.max(min, Math.round(max * .66)); el.style.fontSize = s + "px";
-    while(el.scrollHeight > el.clientHeight + 2 && s > 16){ s -= 2; el.style.fontSize = s + "px"; } }
-}
-let tableroDe = -1;
-function construirTablero(){
-  const R = RONDAS[S.ronda], tab = $("tablero");
-  tab.innerHTML = "";
-  for(let i = 0; i < 8; i++){
-    const a = R.resp[i];
-    const c = document.createElement("div");
-    c.className = "casilla" + (a ? "" : " vacia");
-    c.innerHTML = '<div class="interior"><div class="cara frente"><div class="num">' + (a ? (i+1) : "") + '</div></div>' +
-      (a ? '<div class="cara reverso"><div class="txt"></div><div class="pts"></div></div>' : '') + '</div>';
-    if(a){
-      c.querySelector(".txt").textContent = a.t;
-      c.querySelector(".pts").textContent = a.p;
-      c.addEventListener("click", () => hacer("revelar", { i }));
-    }
-    tab.appendChild(c);
-  }
-  tableroDe = S.ronda; ajustadoDe = -1;
-}
-let ajustadoDe = -1;
-function ajustarTablero(){
-  if(S.fase !== "juego" || ajustadoDe === S.ronda) return;
-  const txts = $("tablero").querySelectorAll(".reverso .txt");
-  if(!txts.length || !txts[0].clientWidth) return;
-  txts.forEach(t => { t.style.height = "100%"; t.style.display = "block"; t.style.lineHeight = "86px"; ajustarTexto(t, 38, 22); if(t.style.whiteSpace === "normal"){ t.style.lineHeight = "1"; t.style.display = "flex"; t.style.alignItems = "center"; t.style.justifyContent = "center"; } });
-  ajustadoDe = S.ronda;
-}
-function pintar(){
-  $("pantallaInicio").classList.toggle("oculto", S.fase !== "inicio");
-  $("pantallaJuego").classList.toggle("oculto", S.fase !== "juego");
-  $("pantallaFinal").classList.toggle("oculto", S.fase !== "final");
-
-  const hayProgreso = S.equipos[0].puntos || S.equipos[1].puntos || S.ronda > 0;
-  $("btnEmpezar").textContent = hayProgreso ? "Continuar juego ▶" : "¡Empezar juego!";
-  $("btnReiniciarMarcador").classList.toggle("oculto", !hayProgreso);
-
-  const R = RONDAS[S.ronda];
-  [0,1].forEach(t => {
-    const el = $("eq" + t);
-    const en = el.querySelector(".eq-nombre"); en.textContent = S.equipos[t].nombre; if(S.fase === "juego") ajustarTexto(en, 34, 18);
-    el.querySelector(".led").textContent = S.equipos[t].puntos;
-    const led = el.querySelector(".led"); led.style.fontSize = String(S.equipos[t].puntos).length > 3 ? "88px" : "118px";
-    el.classList.toggle("tiene-boton", !!(S.boton && S.boton.equipo === t));
-  });
-  $("rondaInfo").textContent = "Pregunta " + (S.ronda + 1) + " de " + RONDAS.length;
-  const mi = $("multImg");
-  if(R.mult === 2 || R.mult === 3){ mi.src = "img/x" + R.mult + ".png"; mi.classList.remove("oculto"); } else mi.classList.add("oculto");
-
-  if(S.r.otorgado !== null){
-    $("pozo").textContent = "+" + S.r.monto;
-    $("pozoLabel").textContent = "para " + S.equipos[S.r.otorgado].nombre;
-  } else {
-    $("pozo").textContent = pozo();
-    $("pozoLabel").textContent = R.mult > 1 ? "en juego · ×" + R.mult : "en juego";
-  }
-  const pq = $("pregunta"); pq.textContent = R.pregunta;
-  if(S.fase === "juego"){ pq.style.height = "100px"; pq.style.width = "100%"; pq.style.display = "flex"; pq.style.alignItems = "center"; pq.style.justifyContent = "center"; ajustarTexto(pq, 50, 28); }
-
-  if(tableroDe !== S.ronda) construirTablero();
-  ajustarTablero();
-  const casillas = $("tablero").children;
-  for(let i = 0; i < R.resp.length; i++){
-    casillas[i].classList.toggle("revelada", S.r.rev[i] > 0);
-    casillas[i].classList.toggle("sin-puntos", S.r.rev[i] === 2);
-    casillas[i].classList.toggle("recien", i === recienRevelada);
-  }
-  recienRevelada = -1;
-
-  let h = ""; for(let i = 0; i < 3; i++) h += '<img src="img/strike-' + (i < S.r.taches ? "active" : "inactive") + '.png" alt="">';
-  $("taches").innerHTML = h;
-
-  const bi = $("buzzerImg"), qb = $("quienBoton");
-  if(S.boton && S.fase === "juego"){
-    const t = S.boton.equipo, src = "img/buzzer-" + (t === 0 ? "red" : "blue") + ".png";
-    if(bi.classList.contains("oculto") || !bi.classList.contains("e" + t)){ bi.src = src; bi.className = "buzzer-equipo e" + t; }
-    qb.className = "quien-boton e" + t; qb.textContent = S.boton.nombre ? "🔔 " + S.boton.nombre : "🔔 ¡Botón!";
-  } else { bi.className = "buzzer-equipo oculto"; qb.className = "quien-boton oculto"; }
-
-  if(S.fase === "final") pintarFinal();
-  if(document.activeElement !== $("nom0")) $("nom0").value = S.equipos[0].nombre;
-  if(document.activeElement !== $("nom1")) $("nom1").value = S.equipos[1].nombre;
-}
-function pintarFinal(){
-  const [a, b] = S.equipos;
-  const tg = $("textoGanador");
-  tg.textContent = a.puntos === b.puntos ? "¡EMPATE! 🤝" : "¡GANAN " + (a.puntos > b.puntos ? a.nombre : b.nombre).toUpperCase() + "!";
-  tg.style.width = "1800px"; tg.style.marginLeft = "60px"; tg.style.height = "130px"; ajustarTexto(tg, 110, 50);
-  const m = $("marcadorFinal"); m.innerHTML = "";
-  S.equipos.forEach(e => {
-    const d = document.createElement("div"); d.className = "equipo-final";
-    d.innerHTML = '<div class="eq-nombre"></div><div class="eq-panel"><span class="led"></span></div>';
-    d.querySelector(".eq-nombre").textContent = e.nombre; d.querySelector(".led").textContent = e.puntos;
-    m.appendChild(d); ajustarTexto(d.querySelector(".eq-nombre"), 34, 18);
-  });
-  const pf = $("pantallaFinal");
-  pf.querySelectorAll(".confeti").forEach(x => x.remove());
-  const colores = ["#FFC000","#F000B7","#00D9FF","#00C638","#ffffff","#0750ED","#F72C58"];
-  for(let i = 0; i < 110; i++){
-    const c = document.createElement("div"); c.className = "confeti";
-    c.style.left = Math.random()*1920 + "px"; c.style.background = colores[i % colores.length];
-    c.style.animationDuration = (3 + Math.random()*4) + "s"; c.style.animationDelay = (-Math.random()*6) + "s";
-    pf.appendChild(c);
-  }
-}
-let timerTache;
-function mostrarTaches(n){
-  const o = $("overlayTache");
-  o.innerHTML = '<img src="img/strike-active.png" alt="">'.repeat(n);
-  o.classList.remove("oculto");
-  clearTimeout(timerTache); timerTache = setTimeout(() => o.classList.add("oculto"), 1400);
-}
-function animarPuntos(t, p){
-  const el = $("eq" + t); el.classList.remove("gana"); void el.offsetWidth; el.classList.add("gana");
-  const f = document.createElement("div");
-  f.className = "flotante"; f.textContent = "+" + p;
-  f.style.top = "700px"; if(t === 0) f.style.left = "90px"; else f.style.right = "90px";
-  $("escenario").appendChild(f); setTimeout(() => f.remove(), 1700);
-}
-
-// ---------------- conexión con celulares (PeerJS) ----------------
-let peer = null, salaId = null;
-const conexiones = new Set();
-function estadoConexion(txt){ $("conexion").textContent = txt; }
-function salaNueva(){
-  const letras = "abcdefghjkmnpqrstuvwxyz23456789"; let s = "mmi-abogados-";
-  for(let i = 0; i < 8; i++) s += letras[Math.floor(Math.random()*letras.length)];
-  return s;
-}
-function urlBase(){ return location.href.split("#")[0].split("?")[0].replace(/[^\/]*$/, ""); }
-function qrSVG(texto){
-  try{ const q = qrcode(0, "M"); q.addData(texto); q.make(); return q.createSvgTag(6, 2); }
-  catch(e){ return '<p style="color:#000;font-size:16px;line-height:1.2;word-break:break-all">' + texto + '</p>'; }
-}
-function pintarQRs(){
-  if(!salaId) return;
-  const urlBoton = urlBase() + "boton.html?sala=" + encodeURIComponent(salaId);
-  const urlControl = urlBase() + "control.html?sala=" + encodeURIComponent(salaId);
-  const svgBoton = qrSVG(urlBoton);
-  $("qrBotonInicio").innerHTML = svgBoton;
-  $("qrBotonMini").innerHTML = svgBoton;
-  $("qrControl").innerHTML = qrSVG(urlControl);
-}
-function iniciarPeer(intento){
-  intento = intento || 0;
-  if(location.protocol === "file:"){
-    estadoConexion("⚠️ Abriste el archivo directo desde tu compu: los celulares NO se pueden conectar así. Ábrelo desde tu página de GitHub. Con mouse y teclado sí funciona.");
-  }
-  if(typeof Peer === "undefined"){
-    estadoConexion("⚠️ No se pudo cargar la conexión para celulares (¿hay internet?). Puedes jugar con mouse y teclado (tecla H).");
-    return;
-  }
-  const sala = lsGet(CLAVE_SALA) || salaNueva();
-  peer = new Peer(sala, { debug: 0 });
-  peer.on("open", id => { salaId = id; lsSet(CLAVE_SALA, id); pintarQRs(); actualizarContadores(); });
-  peer.on("connection", recibirConexion);
-  peer.on("disconnected", () => {
-    if(peer.destroyed) return;
-    estadoConexion("🔄 Reconectando con los celulares…");
-    setTimeout(() => { try{ if(!peer.destroyed && peer.disconnected) peer.reconnect(); }catch(e){} }, 2000);
-  });
-  peer.on("error", err => {
-    if(err.type === "unavailable-id"){
-      try{ peer.destroy(); }catch(e){}
-      if(intento < 3){ estadoConexion("⏳ Preparando la sala… (" + (intento+1) + ")"); setTimeout(() => iniciarPeer(intento + 1), 4000); }
-      else { lsDel(CLAVE_SALA); iniciarPeer(0); }
-    } else if(["network","server-error","socket-error","socket-closed","browser-incompatible"].indexOf(err.type) >= 0){
-      estadoConexion("⚠️ Problema de conexión con los celulares (" + err.type + "). Reintentando… Mientras, puedes usar mouse y teclado.");
-    }
-  });
-}
-function recibirConexion(conn){
-  conn.rol = null;
-  conn.on("open", () => { conexiones.add(conn); });
-  conn.on("data", d => {
-    conexiones.add(conn);
-    if(!d || typeof d !== "object") return;
-    if(d.tipo === "hola"){
-      conn.rol = (d.rol === "control") ? "control" : "boton";
-      enviarA(conn); actualizarContadores();
-      if(conn.rol === "control") sonido.ding();
-    } else if(d.tipo === "cmd" && conn.rol === "control"){
-      if(d.cmd === "botonPresionado") return;
-      hacer(d.cmd, d);
-    } else if(d.tipo === "buzz" && conn.rol === "boton"){
-      hacer("botonPresionado", d);
-    } else if(d.tipo === "ping"){
-      enviarA(conn);
-    }
-  });
-  const quitar = () => { conexiones.delete(conn); actualizarContadores(); };
-  conn.on("close", quitar); conn.on("error", quitar);
-}
-function paqueteControl(){
-  const R = RONDAS[S.ronda];
-  return { tipo: "estado", fase: S.fase, equipos: S.equipos, ronda: S.ronda, total: RONDAS.length,
-    pregunta: R.pregunta, mult: R.mult, resp: R.resp, rev: S.r.rev, taches: S.r.taches,
-    otorgado: S.r.otorgado, monto: S.r.monto, pozo: pozo(), boton: S.boton,
-    botones: contar("boton"), timer: !!finTimer, segundos: SEGUNDOS };
-}
-function paqueteBoton(){
-  return { tipo: "boton", fase: S.fase, equipos: S.equipos.map(e => e.nombre), boton: S.boton, ronda: S.ronda };
-}
-function enviarA(conn){
-  if(!conn.open) return;
-  try{ conn.send(conn.rol === "control" ? paqueteControl() : paqueteBoton()); }catch(e){}
-}
-function enviarATodos(){ conexiones.forEach(enviarA); }
-function contar(rol){ let n = 0; conexiones.forEach(c => { if(c.open && c.rol === rol) n++; }); return n; }
-function actualizarContadores(){
-  const nc = contar("control"), nb = contar("boton");
-  const txt = nc ? "✅ Control conectado (" + nc + " celular" + (nc > 1 ? "es" : "") + ")" : "Ningún celular de control conectado";
-  [$("estadoControl"), $("estadoControlModal")].forEach(el => { el.textContent = txt; el.classList.toggle("ok", nc > 0); });
-  $("estadoBotones").textContent = nb ? "🔔 " + nb + " celular" + (nb > 1 ? "es" : "") + " con botón" : "";
-  if(salaId && (location.protocol !== "file:")) estadoConexion("📶 Sala lista · " + (nc ? "control ✅" : "sin control") + " · " + nb + " botón(es)");
-  enviarATodos();
-}
-
-// ---------------- botones y teclado de la compu ----------------
-function abrirModal(id){ $(id).classList.remove("oculto"); }
-document.querySelectorAll("[data-cerrar]").forEach(b => b.addEventListener("click", () => b.closest(".modal").classList.add("oculto")));
-document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if(e.target === m) m.classList.add("oculto"); }));
-function pantallaCompleta(){
-  try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }catch(e){}
-}
-$("btnQrControl").addEventListener("click", () => abrirModal("modalQr"));
-$("btnEmpezar").addEventListener("click", () => { audio(); hacer("empezar"); });
-$("btnReiniciarMarcador").addEventListener("click", () => { if(confirm("¿Borrar marcador y empezar desde la pregunta 1?")) hacer("juegoNuevo"); });
-$("btnMenu").addEventListener("click", () => abrirModal("modalMenu"));
-$("btnVolverJuego").addEventListener("click", () => hacer("volver"));
-$("timer").addEventListener("click", () => hacer("timer"));
-$("mQr").addEventListener("click", () => { $("modalMenu").classList.add("oculto"); abrirModal("modalQr"); });
-$("mPantalla").addEventListener("click", pantallaCompleta);
-$("mInicio").addEventListener("click", () => { $("modalMenu").classList.add("oculto"); hacer("inicio"); });
-$("mFinal").addEventListener("click", () => { $("modalMenu").classList.add("oculto"); hacer("final"); });
-$("avisoSonido").addEventListener("click", () => { audio(); setTimeout(revisarSonido, 200); });
-[0,1].forEach(t => $("nom" + t).addEventListener("change", e => hacer("nombre", { equipo: t, nombre: e.target.value })));
-
-document.addEventListener("keydown", e => {
-  if(e.target.tagName === "INPUT") return;
-  const k = e.key.toLowerCase();
-  if(k === "h" || k === "?"){ $("modalMenu").classList.toggle("oculto"); return; }
-  if(k === "escape"){ document.querySelectorAll(".modal").forEach(m => m.classList.add("oculto")); return; }
-  if(k === "f"){ pantallaCompleta(); return; }
-  if(S.fase === "inicio"){ if(k === "enter") hacer("empezar"); return; }
-  if(/^[1-8]$/.test(k)) hacer("revelar", { i: Number(k) - 1 });
-  else if(k === "x") hacer("tache");
-  else if(k === "z") hacer("quitarTache");
-  else if(k === "q") hacer("otorgar", { equipo: 0 });
-  else if(k === "p") hacer("otorgar", { equipo: 1 });
-  else if(k === "u") hacer("deshacerPuntos");
-  else if(k === "r") hacer("revelarTodas");
-  else if(k === "t") hacer("timer");
-  else if(k === "b") hacer("reiniciarBoton");
-  else if(k === "arrowright") hacer("siguiente");
-  else if(k === "arrowleft") hacer("anterior");
-});
-
-// ---------------- arrancar ----------------
-pintar(); tickTimer();
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { ajustadoDe = -1; tableroDe = -1; pintar(); });
-iniciarPeer(0);
-setTimeout(revisarSonido, 800);
-})();
-</script>
+<script src="califica.js"></script>
+<script src="motor.js"></script>
 </body>
 </html>

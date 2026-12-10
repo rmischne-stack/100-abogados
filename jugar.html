@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#560769">
+<title>¡A jugar! · 100 Abogados Dijeron MMI</title>
+<style>
+  :root{--oro:#FFC000;--rojo:#F72C58;--verde:#00C638;--magenta:#F000B7;--cian:#00D9FF;--azul:#0750ED}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:#3a0550 linear-gradient(#560769,#2a0438 50%,#1a0230) fixed;padding-bottom:30px}
+  .oculto{display:none !important}
+  .barra{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#0009;font-weight:700;font-size:14px;position:sticky;top:0;z-index:5}
+  .ok{color:#7dffa1}.mal{color:#ffb3c4}
+  .logo{display:block;width:190px;margin:10px auto 0;filter:drop-shadow(0 4px 8px #0008)}
+  main{padding:10px 16px;display:flex;flex-direction:column;gap:14px;max-width:520px;margin:0 auto}
+  h1{margin:0;font-size:26px;text-align:center;color:var(--oro);text-shadow:0 2px 0 #0008}
+  h2{margin:0;font-size:22px;text-align:center}
+  p{margin:0;text-align:center;font-size:18px;font-weight:600;color:#f3dcff;line-height:1.35}
+  input{font:inherit;font-size:22px;padding:16px;border-radius:999px;border:4px solid var(--magenta);background:#18043a;color:#fff;text-align:center;width:100%}
+  .btn{border:none;width:100%;min-height:72px;padding:14px;font-size:22px;font-weight:900;color:#fff;text-shadow:0 2px 0 #0008;background:url(img/btn-magenta.png) center/100% 100% no-repeat}
+  .btn:active{transform:scale(.97)} .btn:disabled{filter:grayscale(1) brightness(.7)}
+  .azul{background-image:url(img/btn-azul.png)} .verde{background-image:url(img/btn-verde.png)} .rojo{background-image:url(img/btn-rojo.png)} .gris{background-image:url(img/btn-gris.png)}
+  .tarjeta{background:#1b0a4bcc;border:3px solid var(--cian);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 14px #00d9ff44}
+  .marcador{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .eq{border-radius:16px;padding:8px;text-align:center;border:3px solid #ffffff44}
+  .eq .n{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eq .p{font-size:30px;font-weight:900;color:var(--oro)}
+  .e0{background:linear-gradient(#e3262f,#8e0f16)} .e1{background:linear-gradient(#0750ED,#06208a)}
+  .eq.mio{border-color:var(--oro);box-shadow:0 0 14px var(--oro)}
+  .pregunta{font-size:20px;font-weight:800;text-align:center;background:#ffffff14;border-radius:16px;padding:12px}
+  .grande{font-size:30px;font-weight:900;text-align:center;line-height:1.2}
+  .equipo-badge{border-radius:24px;padding:22px;text-align:center;font-size:30px;font-weight:900;border:4px solid var(--oro)}
+  .buzzer{width:80vw;max-width:340px;aspect-ratio:300/250;border:none;margin:0 auto;display:block;background:url(img/buzzer-red-cel.png) center/contain no-repeat;filter:drop-shadow(0 10px 20px #000a);touch-action:manipulation;transition:transform .08s}
+  .buzzer.azul{background-image:url(img/buzzer-blue-cel.png)}
+  .buzzer:active{transform:scale(.9) translateY(8px)}
+  .reloj{height:14px;border-radius:999px;background:#ffffff22;overflow:hidden}
+  .reloj i{display:block;height:100%;background:linear-gradient(90deg,var(--verde),var(--oro));transition:width .25s linear}
+  .reloj.poco i{background:var(--rojo)}
+  .seg{font-size:18px;font-weight:800;text-align:center}
+  .aviso{border-radius:16px;padding:12px;text-align:center;font-weight:800;font-size:20px}
+  .aviso.bien{background:#00c63844;border:2px solid var(--verde)} .aviso.mal{background:#f72c5844;border:2px solid var(--rojo)} .aviso.info{background:#ffc00033;border:2px solid var(--oro)}
+  /* panel de la conductora */
+  details.host{background:#000a;border:3px solid var(--oro);border-radius:20px;padding:6px 14px}
+  details.host summary{font-size:20px;font-weight:900;padding:10px 0;color:var(--oro)}
+  .host .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:10px}
+  .host .btn{min-height:64px;font-size:17px}
+  .host .full{grid-column:1/3}
+  .durs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .dur{border:3px solid #ffffff44;background:#ffffff14;color:#fff;border-radius:16px;font-size:20px;font-weight:800;padding:12px 0}
+  .dur.activo{background:var(--magenta);border-color:var(--oro)}
+  .lista{font-size:15px;color:#f3dcff;text-align:center;line-height:1.6}
+  .link{background:none;border:none;color:#f3dcffaa;text-decoration:underline;font-size:15px;margin:0 auto;display:block}
+</style>
+</head>
+<body>
+<div class="barra"><span id="quienSoy">🎄 100 Abogados Dijeron</span><span id="estado" class="mal">Conectando…</span></div>
+<img class="logo" src="img/logo-cel.png" alt="100 Abogados Dijeron">
+<main>
+  <!-- registro -->
+  <section id="vNombre" class="tarjeta oculto">
+    <h1>¡Bienvenida(o)! 🎉</h1>
+    <p>Escribe tu nombre como quieres que salga en la pantalla:</p>
+    <input id="inNombre" maxlength="18" placeholder="Tu nombre" autocomplete="off">
+    <button class="btn" id="btnEntrar">¡Entrar al juego! ▶</button>
+  </section>
+
+  <!-- panel de la conductora -->
+  <details class="host oculto" id="vHost">
+    <summary>🎤 Botones de la conductora</summary>
+    <div class="grid" id="hostLobby">
+      <p class="full">1) Espera a que todos entren · 2) Sortea · 3) Elige duración · 4) Empieza</p>
+      <button class="btn azul full" data-h="sortear">🎲 Sortear equipos</button>
+      <div class="durs full">
+        <button class="dur" data-h="duracion" data-min="15">15 min</button>
+        <button class="dur" data-h="duracion" data-min="30">30 min</button>
+        <button class="dur" data-h="duracion" data-min="45">45 min</button>
+        <button class="dur" data-h="duracion" data-min="60">1 hora</button>
+      </div>
+      <button class="btn full" data-h="empezar">▶ ¡Empezar juego!</button>
+    </div>
+    <div class="grid" id="hostJuego">
+      <button class="btn azul" data-h="pausa" id="hPausa">⏸ Pausa</button>
+      <button class="btn azul" data-h="saltar" data-c="¿Saltar esta pregunta?">⏭ Saltar pregunta</button>
+      <button class="btn verde" data-h="siEra">😅 ¡Esa sí era!</button>
+      <button class="btn gris" data-h="noEra">🙅 Esa no era</button>
+      <p class="full" style="font-size:14px">Usa “¡Esa sí era!” si el juego calificó mal una respuesta que todos dicen que es correcta.</p>
+      <button class="btn" data-h="dinero" data-c="¿Ir ya al Dinero Rápido?">💰 Dinero Rápido</button>
+      <button class="btn azul" data-h="terminar" data-c="¿Terminar el juego y ver al ganador?">🏁 Terminar</button>
+    </div>
+    <div class="grid">
+      <button class="btn rojo full" data-h="reiniciar" data-c="¿Reiniciar el juego desde el principio? Los equipos se quedan igual.">🔄 Reiniciar juego</button>
+    </div>
+  </details>
+
+  <!-- lo que le toca a cada quien -->
+  <section id="vJuego" class="oculto">
+    <div class="marcador" id="marcador"></div>
+    <div id="accion" class="tarjeta" style="margin-top:14px"></div>
+  </section>
+
+  <section id="vCargando" class="tarjeta"><p>Conectando con la pantalla del juego…</p></section>
+  <button class="link oculto" id="btnCambiarNombre">Cambiar mi nombre</button>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const sala = qs.get("sala"), pin = qs.get("pin");
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+let miId = lsGet("mmi100_id"); if(!miId){ miId = "j" + Math.random().toString(36).slice(2, 10); lsSet("mmi100_id", miId); }
+let miNombre = lsGet("mmi100_nombre") || "";
+let peer = null, conn = null, reintento = null, vigia = null;
+let S = null, soyHost = false, recibido = 0, claveVista = "", enviado = false, mensajeExtra = "";
+
+function estado(t, ok){ const e = $("estado"); e.textContent = t; e.className = ok ? "ok" : "mal"; }
+function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+// ---------- conexión ----------
+function conectar(){
+  if(!sala){ $("vCargando").innerHTML = "<p>Falta el código. Escanea otra vez el QR de la pantalla.</p>"; return; }
+  if(typeof Peer === "undefined"){ $("vCargando").innerHTML = "<p>No hay internet. Revisa tu conexión y recarga.</p>"; return; }
+  if(!peer || peer.destroyed){
+    peer = new Peer({ debug: 0 });
+    peer.on("open", abrir);
+    peer.on("error", err => { estado(err.type === "peer-unavailable" ? "Buscando la pantalla…" : "Reconectando…"); programar(); });
+    peer.on("disconnected", () => setTimeout(() => { try{ if(!peer.destroyed && peer.disconnected) peer.reconnect(); }catch(e){} }, 1000));
+  } else if(peer.open) abrir();
+  else if(peer.disconnected){ try{ peer.reconnect(); }catch(e){ try{ peer.destroy(); }catch(_){} peer = null; programar(); } }
+}
+function abrir(){
+  if(conn && conn.open) return;
+  try{ if(conn) conn.close(); }catch(e){}
+  const c = peer.connect(sala, { reliable: true }); conn = c;
+  clearTimeout(vigia); vigia = setTimeout(() => { if(conn === c && !c.open){ try{ c.close(); }catch(e){} programar(); } }, 9000);
+  c.on("open", () => { clearTimeout(vigia); estado("Conectado ✅", true); hola(); });
+  c.on("data", recibir);
+  c.on("close", () => { if(conn === c){ estado("Reconectando…"); programar(); } });
+  c.on("error", () => { if(conn === c) programar(); });
+}
+function programar(){ clearTimeout(reintento); reintento = setTimeout(conectar, 2500); }
+document.addEventListener("visibilitychange", () => { if(!document.hidden){ pantallaEncendida(); if(!(conn && conn.open)) conectar(); } });
+function hola(){ if(conn && conn.open) conn.send({ tipo: "hola", id: miId, nombre: miNombre || null, pin }); }
+function cmd(c, extra, comoHost){
+  if(!(conn && conn.open)){ estado("Sin conexión…"); conectar(); return; }
+  if(navigator.vibrate) try{ navigator.vibrate(40); }catch(e){}
+  conn.send(Object.assign({ tipo: "cmd", cmd: c, comoHost: !!comoHost }, extra || {}));
+}
+let wake = null;
+async function pantallaEncendida(){ try{ if("wakeLock" in navigator && !wake){ wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => wake = null); } }catch(e){} }
+document.addEventListener("click", pantallaEncendida);
+
+// ---------- registro ----------
+function entrar(){
+  const n = $("inNombre").value.trim(); if(!n){ $("inNombre").focus(); return; }
+  miNombre = n.slice(0, 18); lsSet("mmi100_nombre", miNombre); hola(); pintar();
+}
+$("btnEntrar").addEventListener("click", entrar);
+$("inNombre").addEventListener("keydown", e => { if(e.key === "Enter") entrar(); });
+$("btnCambiarNombre").addEventListener("click", () => { miNombre = ""; $("inNombre").value = lsGet("mmi100_nombre") || ""; pintar(); });
+
+// ---------- botones de la conductora ----------
+document.querySelectorAll("[data-h]").forEach(b => b.addEventListener("click", () => {
+  if(b.dataset.c && !confirm(b.dataset.c)) return;
+  const x = {}; if(b.dataset.min) x.min = Number(b.dataset.min);
+  cmd(b.dataset.h, x, true);
+}));
+
+// ---------- recibir estado ----------
+function recibir(d){
+  if(!d) return;
+  if(d.tipo === "res"){ if(d.res && d.res.repetida){ mensajeExtra = "🔁 ¡Esa ya la dijo tu compañera(o)! Escribe otra."; enviado = false; claveVista = ""; pintar(); } return; }
+  if(d.tipo !== "estado") return;
+  S = d.s; soyHost = !!d.host; recibido = Date.now();
+  pintar();
+}
+const yo = () => S && S.jugadores.find(j => j.id === miId);
+const nom = id => { const j = S && S.jugadores.find(x => x.id === id); return j ? j.nombre : ""; };
+const eqNom = t => S.equipos[t] ? S.equipos[t].nombre : "";
+function restanteLocal(){ if(!S || S.restante == null) return null; return Math.max(0, S.restante - (S.pausa ? 0 : Date.now() - recibido)); }
+
+function pintar(){
+  $("vCargando").classList.toggle("oculto", !!S);
+  if(!S) return;
+  const registrado = !!miNombre;
+  $("vNombre").classList.toggle("oculto", registrado);
+  $("vJuego").classList.toggle("oculto", !registrado);
+  $("btnCambiarNombre").classList.toggle("oculto", !registrado || S.fase !== "lobby");
+  $("vHost").classList.toggle("oculto", !soyHost);
+  if(soyHost){
+    $("hostLobby").classList.toggle("oculto", S.fase !== "lobby");
+    $("hostJuego").classList.toggle("oculto", S.fase === "lobby");
+    document.querySelectorAll(".dur").forEach(b => b.classList.toggle("activo", Number(b.dataset.min) === S.duracion));
+    $("hPausa").textContent = S.pausa ? "▶ Seguir" : "⏸ Pausa";
+    if($("vHost").dataset.fase !== S.fase){ $("vHost").open = S.fase === "lobby"; $("vHost").dataset.fase = S.fase; }
+  }
+  if(!registrado){ return; }
+  const j = yo();
+  $("quienSoy").textContent = "👤 " + miNombre + (j && j.equipo !== null && j.equipo !== undefined ? " · " + eqNom(j.equipo) : "");
+  $("marcador").innerHTML = [0, 1].map(t => '<div class="eq e' + t + (j && j.equipo === t ? " mio" : "") + '"><div class="n">' + esc(eqNom(t)) + '</div><div class="p">' + S.equipos[t].puntos + "</div></div>").join("");
+  const v = vista(j);
+  if(v.clave !== claveVista){ claveVista = v.clave; enviado = false; $("accion").innerHTML = v.html; if(v.montar) v.montar(); if(!v.conservarMsg) mensajeExtra = ""; }
+  // si mi respuesta ya estaba en el tablero, me deja escribir otra
+  const u = S.r && S.r.ultimo;
+  if(u && u.repetida && u.id === miId){
+    const k = "rep" + S.ronda + u.texto;
+    if(k !== ultRep){ ultRep = k; mensajeExtra = "🔁 “" + u.texto + "” ya está en el tablero. ¡Escribe otra!"; enviado = false;
+      const b = $("btnResp"), i = $("inResp"); if(b){ b.disabled = false; b.textContent = "Enviar ✅"; } if(i){ i.value = ""; i.focus(); } }
+  }
+  pintarMensaje(); pintarReloj();
+}
+let ultRep = "";
+function pintarMensaje(){ const m = $("msgExtra"); if(m){ m.textContent = mensajeExtra; m.classList.toggle("oculto", !mensajeExtra); } }
+function pintarReloj(){
+  const r = $("relojBar"); if(!r) return;
+  const ms = restanteLocal(); const tot = Number(r.dataset.total) || 35;
+  if(ms === null){ r.parentElement.classList.add("oculto"); return; }
+  r.parentElement.classList.remove("oculto");
+  const s = Math.ceil(ms / 1000);
+  r.querySelector("i").style.width = Math.min(100, ms / (tot * 10)) + "%";
+  r.classList.toggle("poco", s <= 5);
+  const sg = $("relojSeg"); if(sg) sg.textContent = s + " segundos";
+}
+setInterval(pintarReloj, 250);
+
+// ---------- formulario para contestar ----------
+function formResp(titulo, ayuda, total, extraBtns){
+  return '<h2>' + titulo + '</h2>' + (ayuda ? '<p>' + ayuda + '</p>' : '') +
+    '<div><div class="reloj" id="relojBar" data-total="' + total + '"><i></i></div><div class="seg" id="relojSeg"></div></div>' +
+    '<div class="aviso info oculto" id="msgExtra"></div>' +
+    '<input id="inResp" maxlength="40" placeholder="Escribe aquí tu respuesta" autocomplete="off" autocorrect="off" enterkeyhint="send">' +
+    '<button class="btn verde" id="btnResp">Enviar ✅</button>' + (extraBtns || "");
+}
+function montarResp(){
+  const i = $("inResp"), b = $("btnResp");
+  setTimeout(() => { try{ i.focus(); }catch(e){} }, 100);
+  const mandar = () => {
+    const t = i.value.trim(); if(!t || enviado) return;
+    enviado = true; b.disabled = true; b.textContent = "Enviado… ⏳"; mensajeExtra = ""; pintarMensaje();
+    cmd("responder", { texto: t });
+    setTimeout(() => { if(enviado && $("btnResp") === b){ enviado = false; b.disabled = false; b.textContent = "Enviar ✅"; } }, 4000);
+  };
+  b.addEventListener("click", mandar);
+  i.addEventListener("keydown", e => { if(e.key === "Enter") mandar(); });
+  const p = $("btnPaso"); if(p) p.addEventListener("click", () => { if(enviado) return; enviado = true; cmd("responder", { paso: true }); });
+}
+function ultimoTexto(){
+  const u = S.r && S.r.ultimo; if(!u || !u.texto) return "";
+  if(u.repetida) return "";
+  return '<div class="aviso ' + (u.ok ? "bien" : "mal") + '">' + esc(nom(u.id) || "") + ': “' + esc(u.texto) + '” ' + (u.ok ? "✅ ¡Sí estaba!" : "❌ No estaba") + "</div>";
+}
+
+// ---------- qué ve cada quien ----------
+function vista(j){
+  const f = S.fase, eq = j ? j.equipo : null;
+  if(f === "lobby"){
+    const lista = S.sorteado && eq !== null && eq !== undefined
+      ? '<div class="equipo-badge e' + eq + '">Te tocó:<br>' + esc(eqNom(eq)) + ' 🎉</div><p class="lista">Tu equipo: ' + S.jugadores.filter(x => x.equipo === eq).map(x => esc(x.nombre)).join(", ") + "</p>"
+      : '<p class="grande">⏳ Espera el sorteo de equipos</p><p class="lista">Ya entraron: ' + S.jugadores.map(x => esc(x.nombre)).join(", ") + "</p>";
+    return { clave: "lobby" + JSON.stringify(S.jugadores.map(x => [x.nombre, x.equipo])) + S.sorteado, html: '<h1>¡Ya estás dentro, ' + esc(miNombre) + '! ✅</h1>' + lista + '<p>Mira la pantalla grande 📺</p>' };
+  }
+  if(f === "final" || f === "fin"){
+    const [a, b] = S.equipos; const txt = a.puntos === b.puntos ? "¡Empate! 🤝" : "¡Ganan " + esc(a.puntos > b.puntos ? a.nombre : b.nombre) + "! 🏆";
+    return { clave: "final" + f + a.puntos + b.puntos, html: '<p class="grande">' + txt + "</p>" + (f === "final" ? "<p>En unos segundos viene el 💰 Dinero Rápido</p>" : "<p>¡Gracias por jugar! 🎄</p>") };
+  }
+  if(f === "dinero") return vistaDinero();
+  // ---- juego ----
+  const r = S.r; if(!r) return { clave: "x", html: "" };
+  const preg = '<div class="pregunta">' + (r.etapa === "presentar" ? "Pregunta " + (S.ronda + 1) + " de " + S.total : esc(r.pregunta)) + (r.mult > 1 ? " <b>(×" + r.mult + ")</b>" : "") + "</div>";
+  const base = "r" + S.ronda + r.etapa;
+  const cara = r.cara || { jug: [null, null] };
+  const soyCara = cara.jug.indexOf(miId);
+  switch(r.etapa){
+    case "presentar":
+      if(soyCara >= 0) return { clave: base + "yo", html: '<p class="grande">🎤 ¡Te toca!<br>Pasa al frente</p><p>Contra: <b>' + esc(nom(cara.jug[1 - soyCara]) || eqNom(1 - soyCara)) + "</b></p><p>Prepárate para tocar el botón 🔔</p>" };
+      return { clave: base + cara.jug.join(), html: preg + '<p class="grande">Ahora van:<br>' + esc(nom(cara.jug[0]) || eqNom(0)) + " 🆚 " + esc(nom(cara.jug[1]) || eqNom(1)) + "</p>" };
+    case "cara":
+      if(soyCara >= 0) return { clave: base + "yo", html: preg + '<p class="grande">¡Toca el botón! 🔔</p><button class="buzzer' + (soyCara === 1 ? " azul" : "") + '" id="btnBuzz" aria-label="Botón"></button><p>El primero que lo toque, contesta</p>',
+        montar(){ $("btnBuzz").addEventListener("click", () => { if(navigator.vibrate) try{ navigator.vibrate(150); }catch(e){} cmd("boton"); }); } };
+      return { clave: base, html: preg + '<p class="grande">🔔 ' + esc(nom(cara.jug[0]) || eqNom(0)) + " y " + esc(nom(cara.jug[1]) || eqNom(1)) + " van por el botón…</p>" };
+    case "caraResp": {
+      const quien = cara.jug[r.cara.turno];
+      if(quien === miId) return { clave: base + "yo" + r.cara.turno, html: preg + formResp("¡Contesta tú! ✍️", "Escribe lo que crees que dijeron 100 abogados", 35), montar: montarResp };
+      return { clave: base + r.cara.turno + (r.ultimo ? r.ultimo.texto : ""), html: preg + ultimoTexto() + '<p class="grande">Contesta ' + esc(nom(quien) || eqNom(r.cara.turno)) + " ✍️</p>" };
+    }
+    case "ambosFallaron":
+      return { clave: base, html: preg + ultimoTexto() + '<p class="grande">Ninguno atinó 😬<br>Pasan los siguientes</p>' };
+    case "decidir": {
+      const decide = cara.jug[r.control] ? cara.jug[r.control] === miId : eq === r.control;
+      if(decide) return { clave: base + "yo", html: preg + ultimoTexto() + '<p class="grande">¡Ganaste el botón! 🎉<br>¿Juegan o pasan?</p><button class="btn verde" id="bJ">💪 ¡Jugamos!</button><button class="btn gris" id="bP">👋 Pasamos</button><p>Si no eligen, juegan automáticamente</p>',
+        montar(){ $("bJ").addEventListener("click", () => cmd("jugamos", { si: true })); $("bP").addEventListener("click", () => cmd("jugamos", { si: false })); } };
+      return { clave: base, html: preg + ultimoTexto() + '<p class="grande">' + esc(eqNom(r.control)) + " ganó el botón.<br>¿Juegan o pasan? 🤔</p>" };
+    }
+    case "juego": {
+      if(r.turno === miId) return { clave: base + "yo" + r.taches + r.rev.filter(Boolean).length, conservarMsg: true, html: preg + ultimoTexto() + formResp("¡Es tu turno! ✍️", "Llevan " + r.taches + " tache(s). Escribe una respuesta que todavía no esté en el tablero", 35), montar: montarResp };
+      const ayuda = eq === r.control ? "¡Ayúdale con ideas! 💡 (pero contesta ella/él)" : "Es turno del otro equipo";
+      return { clave: base + r.turno + r.taches + r.rev.filter(Boolean).length + (r.ultimo ? r.ultimo.texto + r.ultimo.repetida : ""), html: preg + ultimoTexto() + '<p class="grande">Turno de ' + esc(nom(r.turno) || eqNom(r.control)) + "</p><p>" + ayuda + "</p><p>Taches: " + "❌".repeat(r.taches) + "</p>" };
+    }
+    case "robo": {
+      const ladron = 1 - r.control;
+      if(r.turno === miId) return { clave: base + "yo", html: preg + formResp("🦹 ¡ROBO! Tú escribes", "Pónganse de acuerdo con tu equipo y escribe UNA respuesta. Si está en el tablero, ¡se roban los puntos!", 45), montar: montarResp };
+      if(eq === ladron) return { clave: base + "eq", html: preg + '<p class="grande">🦹 ¡Pueden robar!</p><p>Pónganse de acuerdo rápido. Escribe <b>' + esc(nom(r.turno) || "uno de ustedes") + "</b></p>" };
+      return { clave: base, html: preg + '<p class="grande">🦹 ' + esc(eqNom(ladron)) + " intenta robar…</p><p>¡Crucen los dedos! 🤞</p>" };
+    }
+    case "fin":
+      return { clave: base + r.ganador, html: preg + ultimoTexto() + '<p class="grande">+' + r.monto + " puntos para<br>" + esc(eqNom(r.ganador)) + " 🎉</p><p>Siguiente pregunta en un momento…</p>" };
+  }
+  return { clave: "?", html: "" };
+}
+function vistaDinero(){
+  const d = S.dr, a = d.jug[0], b = d.jug[1], soyA = a === miId, soyB = b === miId && !soyA;
+  const base = "dr" + d.etapa + d.i;
+  const titulo = "<h1>💰 Dinero Rápido</h1>";
+  if(d.etapa === "intro1"){
+    if(soyA) return { clave: base + "a", html: titulo + '<p class="grande">¡Te toca a ti! 🌟</p><p>Vas a contestar 5 preguntas rápidas en 60 segundos. Escribe lo primero que se te ocurra. Si no sabes, toca “Paso”.</p><button class="btn" id="bE">▶ ¡Empezar!</button>', montar(){ $("bE").addEventListener("click", () => cmd("drEmpezar")); } };
+    if(soyB) return { clave: base + "b", html: titulo + '<p class="grande">🙈 Tú vas después</p><p>Aléjate y NO veas la pantalla ni escuches. Te avisamos cuando sea tu turno.</p>' };
+    return { clave: base, html: titulo + '<p class="grande">Juegan ' + esc(nom(a)) + " y " + esc(nom(b)) + "</p><p>¡No les soplen! 🤫</p>" };
+  }
+  if(d.etapa === "j1" || d.etapa === "j2"){
+    const yoJuego = d.etapa === "j1" ? soyA : (b === miId);
+    if(yoJuego) return { clave: base + "yo", conservarMsg: true, html: titulo + '<div class="pregunta">' + (d.i + 1) + " de 5: " + esc(d.pregunta || "") + "</div>" + formResp("¡Rápido! ⚡", "", d.etapa === "j1" ? 60 : 75, '<button class="btn gris" id="btnPaso">Paso ⏭</button>'), montar: montarResp };
+    if(d.etapa === "j1" && soyB) return { clave: base + "b", html: titulo + '<p class="grande">🙈 Todavía no veas</p><p>Sigue lejos de la pantalla</p>' };
+    return { clave: base, html: titulo + '<p class="grande">' + esc(nom(d.etapa === "j1" ? a : b)) + " está contestando ✍️</p>" };
+  }
+  if(d.etapa === "rev1" && soyB) return { clave: base + "b", html: titulo + '<p class="grande">🙈 Todavía no veas</p>' };
+  if(d.etapa === "intro2"){
+    if(b === miId) return { clave: base + "b", html: titulo + '<p class="grande">¡Tu turno! 🌟</p><p>Contesta las mismas 5 preguntas en 75 segundos. Si repites una respuesta de tu compañera(o), te pedirá otra.</p><button class="btn" id="bE">▶ ¡Empezar!</button>', montar(){ $("bE").addEventListener("click", () => cmd("drEmpezar")); } };
+    return { clave: base, html: titulo + '<p class="grande">Que regrese ' + esc(nom(b)) + " 👋</p>" };
+  }
+  if(d.etapa === "resultado") return { clave: base + d.total, html: titulo + '<p class="grande">' + d.total + " puntos " + (d.total >= d.meta ? "🎉 ¡Lo lograron!" : "😅 ¡Casi!") + "</p>" };
+  return { clave: base, html: titulo + "<p>Mira la pantalla 📺</p>" };
+}
+
+if(miNombre) $("inNombre").value = miNombre;
+conectar();
+})();
+</script>
+</body>
+</html>
