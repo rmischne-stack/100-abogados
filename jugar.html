@@ -234,6 +234,7 @@ function pintar(){
     if(k !== ultRep){ ultRep = k; mensajeExtra = "🔁 “" + u.texto + "” ya está en el tablero. ¡Escribe otra!"; enviado = false;
       const b = $("btnResp"), i = $("inResp"); if(b){ b.disabled = false; b.textContent = "Enviar ✅"; } if(i){ i.value = ""; i.focus(); } }
   }
+  const mn = $("miEqNom"); if(mn && j && (j.equipo === 0 || j.equipo === 1)) mn.textContent = eqNom(j.equipo);
   pintarMensaje(); pintarReloj();
 }
 let ultRep = "";
@@ -293,11 +294,12 @@ function vista(j){
   const f = S.fase, eq = j ? j.equipo : null;
   if(f === "lobby"){
     const lista = S.sorteado && eq !== null && eq !== undefined
-      ? '<div class="equipo-badge e' + eq + '">Te tocó:<br>' + esc(eqNom(eq)) + ' 🎉</div><p class="lista">Tu equipo: ' + S.jugadores.filter(x => x.equipo === eq).map(x => esc(x.nombre)).join(", ") + "</p>"
+      ? '<div class="equipo-badge e' + eq + '">Te tocó:<br><span id="miEqNom">' + esc(eqNom(eq)) + '</span> 🎉</div><p class="lista">Tu equipo: ' + S.jugadores.filter(x => x.equipo === eq).map(x => (S.lider && S.lider.indexOf(x.id) >= 0 ? "👑 " : "") + esc(x.nombre)).join(", ") + "</p>"
       : '<p class="grande">⏳ Espera el sorteo de equipos</p><p class="lista">Ya entraron: ' + S.jugadores.map(x => esc(x.nombre)).join(", ") + "</p>";
-    const puedeCambiar = S.sorteado && eq !== null && eq !== undefined;
-    return { clave: "lobby" + JSON.stringify(S.jugadores.map(x => [x.nombre, x.equipo])) + S.sorteado + JSON.stringify(S.equipos.map(e => e.nombre)), html: '<h1>¡Ya estás dentro, ' + esc(miNombre) + '! ✅</h1>' + lista + (puedeCambiar ? '<button class="btn azul" id="bCamb">⇄ Cambiarme a ' + esc(eqNom(1 - eq)) + "</button>" : "") + '<p>Mira la pantalla grande 📺</p>',
-      montar(){ const b = $("bCamb"); if(b) b.addEventListener("click", () => cmd("cambiarme")); } };
+    const soyLider = S.sorteado && S.lider && S.lider.indexOf(miId) >= 0;
+    const lid = soyLider ? '<div class="tarjeta" style="border-color:#FFC000"><p class="grande">👑 ¡Eres la/el líder de tu equipo!</p><p>Ponle nombre a tu equipo:</p><input id="inEq" maxlength="22" placeholder="Nombre del equipo" value="' + esc(eqNom(eq)) + '"><button class="btn verde" id="bEq">Guardar nombre ✅</button></div>' : "";
+    return { clave: "lobby" + JSON.stringify(S.jugadores.map(x => [x.nombre, x.equipo])) + S.sorteado + JSON.stringify(S.lider) + (soyLider ? "" : JSON.stringify(S.equipos.map(e => e.nombre))), html: '<h1>¡Ya estás dentro, ' + esc(miNombre) + '! ✅</h1>' + lid + lista + '<p>Mira la pantalla grande 📺</p>',
+      montar(){ const b = $("bEq"); if(b) b.addEventListener("click", () => { const v = $("inEq").value.trim(); if(v){ cmd("nombreLider", { nombre: v }); b.textContent = "¡Listo! ✅"; } }); } };
   }
   if(f === "final" || f === "fin"){
     const [a, b] = S.equipos; const txt = a.puntos === b.puntos ? "¡Empate! 🤝" : "¡Ganan " + esc(a.puntos > b.puntos ? a.nombre : b.nombre) + "! 🏆";

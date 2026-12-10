@@ -41,7 +41,7 @@ function estadoNuevo(conservar){
   if(conservar){
     base.jugadores = conservar.jugadores; base.orden = conservar.orden; base.sorteado = conservar.sorteado;
     base.equipos[0].nombre = conservar.equipos[0].nombre; base.equipos[1].nombre = conservar.equipos[1].nombre;
-    base.duracion = conservar.duracion;
+    base.duracion = conservar.duracion; base.lider = conservar.lider;
   }
   return base;
 }
@@ -69,6 +69,7 @@ function sortear(){
   S.orden = [[], []];
   ids.forEach((id, i) => { S.jugadores[id].equipo = i % 2; S.orden[i % 2].push(id); });
   S.ptr = [0, 0]; S.sorteado = true;
+  S.lider = [S.orden[0][0] || null, S.orden[1][0] || null];
   anunciar("¡Sorteo listo! 🎲", S.orden[0].length + " vs " + S.orden[1].length + " jugadores", 3500);
 }
 function agregarJugador(id, nombre){
@@ -78,7 +79,13 @@ function agregarJugador(id, nombre){
   if(S.sorteado){
     const t = S.orden[0].length <= S.orden[1].length ? 0 : 1;
     S.jugadores[id].equipo = t; S.orden[t].push(id);
+    revisarLideres();
   }
+}
+// un líder por equipo (le sale en su cel para ponerle nombre al equipo)
+function revisarLideres(){
+  if(!S.lider) S.lider = [null, null];
+  [0, 1].forEach(t => { if(!S.lider[t] || S.orden[t].indexOf(S.lider[t]) < 0) S.lider[t] = S.orden[t][0] || null; });
 }
 function quitarJugador(id){
   if(!S.jugadores[id]) return;
@@ -86,6 +93,7 @@ function quitarJugador(id){
   delete S.jugadores[id];
   S.orden = S.orden.map(l => l.filter(x => x !== id));
   S.ptr = S.ptr.map((p, t) => S.orden[t].length ? p % S.orden[t].length : 0);
+  if(S.sorteado) revisarLideres();
   // si estaba jugando en ese momento, pasa al siguiente
   if(S.fase === "juego" && S.r){
     if(S.r.cara && S.r.cara.jug.indexOf(id) >= 0 && ["presentar", "cara", "caraResp"].indexOf(S.r.etapa) >= 0){ quitarReloj(); nuevaPareja(); }
@@ -408,16 +416,15 @@ function comando(c, d, quien){
     case "borrarTodo": if(host){ quitarReloj(); S = estadoNuevo(); deshacer = null; S.equipos[0].nombre = J.equipos[0]; S.equipos[1].nombre = J.equipos[1]; } break;
     case "quitarJugador": if(host) quitarJugador(d.id); break;
     case "regresar": if(host) regresar(); break;
-    case "cambiarme":
-      if(S.fase === "lobby" && S.jugadores[quien]){
-        const j = S.jugadores[quien], nuevo = j.equipo === 0 ? 1 : 0;
-        S.orden = S.orden.map(l => l.filter(x => x !== quien)); S.orden[nuevo].push(quien); j.equipo = nuevo; S.sorteado = true;
-      }
+    case "nombreLider": {
+      const t = S.lider ? S.lider.indexOf(quien) : -1;
+      if(t >= 0 && String(d.nombre || "").trim()){ S.equipos[t].nombre = String(d.nombre).trim().slice(0, 22); anunciar("¡Nuevo nombre! 👑", S.equipos[t].nombre, 2500); }
       break;
+    }
     case "cambiarEquipo":
       if(host && S.jugadores[d.id]){
         const j = S.jugadores[d.id], nuevo = j.equipo === 0 ? 1 : 0;
-        S.orden = S.orden.map(l => l.filter(x => x !== d.id)); S.orden[nuevo].push(d.id); j.equipo = nuevo; S.sorteado = true;
+        S.orden = S.orden.map(l => l.filter(x => x !== d.id)); S.orden[nuevo].push(d.id); j.equipo = nuevo; S.sorteado = true; revisarLideres();
       }
       break;
     // ---- jugadores ----
@@ -455,7 +462,7 @@ function publico(){
   const pub = {
     fase: S.fase, equipos: S.equipos, duracion: S.duracion, duraciones: DURACIONES, sorteado: S.sorteado,
     jugadores: Object.keys(S.jugadores).map(id => ({ id, nombre: S.jugadores[id].nombre, equipo: S.jugadores[id].equipo, on: conectado(id) })),
-    pausa: !!S.pausa, restante: restante(), anuncio: S.anuncio, ronda: S.ronda, total: S.lista.length
+    pausa: !!S.pausa, restante: restante(), lider: S.lider || [null, null], anuncio: S.anuncio, ronda: S.ronda, total: S.lista.length
   };
   if(S.r){
     const P = preguntaActual();
@@ -627,7 +634,7 @@ function pintarAnuncio(){
 function pintarLobby(){
   const ids = Object.keys(S.jugadores);
   $("cuantos").textContent = ids.length ? ids.length + (ids.length === 1 ? " persona conectada" : " personas conectadas") : "Todavía no entra nadie";
-  const chip = id => '<span class="chip' + (conectado(id) ? "" : " off") + '" data-id="' + esc(id) + '" title="Clic para quitar">' + esc(S.jugadores[id].nombre) + "</span>";
+  const chip = id => '<span class="chip' + (conectado(id) ? "" : " off") + '" data-id="' + esc(id) + '" title="Clic para quitar">' + (S.lider && S.lider.indexOf(id) >= 0 ? "👑 " : "") + esc(S.jugadores[id].nombre) + "</span>";
   if(S.sorteado){
     $("listaJug").innerHTML = [0, 1].map(t => '<div class="col-eq e' + t + '"><h3>' + esc(S.equipos[t].nombre) + " (" + S.orden[t].length + ')</h3><div class="chips">' + S.orden[t].map(chip).join("") + "</div></div>").join("");
   } else {
