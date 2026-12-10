@@ -383,8 +383,55 @@ window.JUEGO = {
       ["Tocar el claxon", 8, "claxon|pitar|pitarle"],
     ]},
 
-    // ===== Preguntas que sí salieron en "100 Mexicanos" (TV Azteca, 2024).
-    //       Las respuestas del programa solo salen en video; estos puntos son estimados. =====
+    // ===== Preguntas que sí salieron en el programa (Televisa / TV Azteca) o en videos del programa.
+    //       Las respuestas completas solo salen en video; estos puntos son estimados. =====
+    { p: "¿Cómo detectas que no le caes bien a un gato?", r: [
+      ["Te rasguña", 35, "rasguña|arañazo|te araña|araña|rasguño"],
+      ["Te bufa", 22, "bufa|bufar|te sopla|hace pfff"],
+      ["Se esconde / se va", 15, "se esconde|se va|huye|se aleja|corre"],
+      ["Te muerde", 12, "muerde|mordida"],
+      ["Te ignora", 9, "ignora|no te pela|no te hace caso"],
+      ["Pone la cola esponjada", 5, "cola|esponjado|pelo erizado|se eriza"],
+    ]},
+    { p: "¿A qué le echas muchos huevos?", r: [
+      ["Al trabajo", 35, "trabajo|chamba|al jale"],
+      ["A la vida", 18, "vida|a todo"],
+      ["A los estudios / la escuela", 14, "escuela|estudios|estudiar"],
+      ["Al desayuno / la comida", 12, "desayuno|comida|cocinar|pastel|hot cakes|hotcakes"],
+      ["A la familia", 10, "familia|hijos"],
+      ["Al ejercicio / gym", 7, "gym|gimnasio|ejercicio|deporte"],
+    ]},
+    { p: "Menciona algo que puedes encontrar en una casa abandonada", r: [
+      ["Muebles viejos", 30, "muebles|sillon viejo|cama vieja"],
+      ["Telarañas", 25, "telaraña|arañas"],
+      ["Fantasmas", 15, "fantasma|espiritus|espantos|almas en pena"],
+      ["Ratas / ratones", 12, "ratas|ratones|rata"],
+      ["Polvo", 9, "suciedad|tierra"],
+      ["Basura", 6, "cosas viejas|chacharas"],
+    ]},
+    { p: "Menciona algo que compras en pares", r: [
+      ["Zapatos", 35, "tenis|zapato|chanclas|botas"],
+      ["Calcetines", 25, "calcetas|calcetin"],
+      ["Aretes", 15, "arete|aretes"],
+      ["Guantes", 10, "guante"],
+      ["Pilas", 7, "pila|baterias"],
+      ["Audífonos", 5, "audifonos|aretes"],
+    ]},
+    { p: "Una fruta que preparas con crema", r: [
+      ["Fresas", 50, "fresa|fresas con crema"],
+      ["Plátano", 22, "platano|platanos|platano con crema"],
+      ["Duraznos", 12, "durazno|duraznos en almibar"],
+      ["Mango", 8, "mangos"],
+      ["Mamey", 5, ""],
+    ]},
+    { p: "Menciona algo que no puede faltar en la pañalera del bebé", r: [
+      ["Pañales", 40, "pañal|panal|panales"],
+      ["Toallitas", 22, "toallitas humedas|toallas humedas|toallitas"],
+      ["Biberón / mamila", 15, "biberon|mamila|mamilas|leche|formula"],
+      ["Cambio de ropa", 10, "ropa|ropita|muda"],
+      ["Chupón", 7, "chupon|chupete"],
+      ["Crema / pomada", 5, "crema|pomada|talco"],
+    ]},
     { p: "¿A dónde te manda a dormir tu pareja cuando se enoja contigo?", r: [
       ["Al sillón", 45, "sillon|sofa|sala|al sofa|la sala"],
       ["Al suelo / piso", 18, "suelo|piso|al piso"],
