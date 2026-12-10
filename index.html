@@ -208,6 +208,7 @@
   .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-height:390px;overflow:hidden}
   .chip{background:#ffffff22;border:2px solid #ffffff55;border-radius:999px;padding:6px 18px;font-size:26px;font-weight:600}
   .chip.off{opacity:.45}
+  .chip{cursor:pointer}
   .vacio{font-size:30px;color:#f3dcffaa}
   #listaJug{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%}
   #listaJug .todos{grid-column:1/3}
@@ -363,6 +364,7 @@
     <div class="modal-caja">
       <h2>Menú</h2>
       <div class="menu-botones">
+        <button class="btn-img b-azul" data-host="regresar">↩ Regresar un paso</button>
         <button class="btn-img b-azul" data-host="pausa">⏸ Pausa / Seguir</button>
         <button class="btn-img b-azul" data-host="saltar">⏭ Saltar pregunta</button>
         <button class="btn-img b-verde" data-host="siEra">😅 ¡Esa sí era!</button>
@@ -391,8 +393,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<script src="preguntas.js"></script>
-<script src="califica.js"></script>
-<script src="motor.js"></script>
+<script src="preguntas.js?v=5"></script>
+<script src="califica.js?v=5"></script>
+<script src="motor.js?v=5"></script>
 </body>
 </html>

@@ -51,6 +51,11 @@
   .dur{border:3px solid #ffffff44;background:#ffffff14;color:#fff;border-radius:16px;font-size:20px;font-weight:800;padding:12px 0}
   .dur.activo{background:var(--magenta);border-color:var(--oro)}
   .lista{font-size:15px;color:#f3dcff;text-align:center;line-height:1.6}
+  .fila-jug{display:flex;align-items:center;gap:8px;background:#ffffff10;border-radius:14px;padding:6px 8px}
+  .fila-jug .nm{flex:1;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fila-jug .eqb{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}
+  .fila-jug button{border:none;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:800;color:#fff;background:#6b0a7a}
+  .fila-jug button.x{background:#b0122f}
   .link{background:none;border:none;color:#f3dcffaa;text-decoration:underline;font-size:15px;margin:0 auto;display:block}
 </style>
 </head>
@@ -81,6 +86,7 @@
       <button class="btn full" data-h="empezar">▶ ¡Empezar juego!</button>
     </div>
     <div class="grid" id="hostJuego">
+      <button class="btn azul full" data-h="regresar" data-c="¿Regresar un paso? (deshace lo último que pasó)">↩ Regresar un paso</button>
       <button class="btn azul" data-h="pausa" id="hPausa">⏸ Pausa</button>
       <button class="btn azul" data-h="saltar" data-c="¿Saltar esta pregunta?">⏭ Saltar pregunta</button>
       <button class="btn verde" data-h="siEra">😅 ¡Esa sí era!</button>
@@ -89,6 +95,7 @@
       <button class="btn" data-h="dinero" data-c="¿Ir ya al Dinero Rápido?">💰 Dinero Rápido</button>
       <button class="btn azul" data-h="terminar" data-c="¿Terminar el juego y ver al ganador?">🏁 Terminar</button>
     </div>
+    <div id="hostJug" class="tarjeta" style="margin-bottom:10px"></div>
     <div class="grid">
       <button class="btn rojo full" data-h="reiniciar" data-c="¿Reiniciar el juego desde el principio? Los equipos se quedan igual.">🔄 Reiniciar juego</button>
     </div>
@@ -116,6 +123,7 @@ function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
 let miId = lsGet("mmi100_id"); if(!miId){ miId = "j" + Math.random().toString(36).slice(2, 10); lsSet("mmi100_id", miId); }
 let miNombre = lsGet("mmi100_nombre") || "";
 let peer = null, conn = null, reintento = null, vigia = null;
+let fuera = false;
 let S = null, soyHost = false, recibido = 0, claveVista = "", enviado = false, mensajeExtra = "";
 
 function estado(t, ok){ const e = $("estado"); e.textContent = t; e.className = ok ? "ok" : "mal"; }
@@ -175,6 +183,7 @@ document.querySelectorAll("[data-h]").forEach(b => b.addEventListener("click", (
 function recibir(d){
   if(!d) return;
   if(d.tipo === "res"){ if(d.res && d.res.repetida){ mensajeExtra = "🔁 ¡Esa ya la dijo tu compañera(o)! Escribe otra."; enviado = false; claveVista = ""; pintar(); } return; }
+  if(d.tipo === "fuera"){ fuera = true; pintar(); return; }
   if(d.tipo !== "estado") return;
   S = d.s; soyHost = !!d.host; recibido = Date.now();
   pintar();
@@ -199,7 +208,13 @@ function pintar(){
     $("hPausa").textContent = S.pausa ? "▶ Seguir" : "⏸ Pausa";
     if($("vHost").dataset.fase !== S.fase){ $("vHost").open = S.fase === "lobby"; $("vHost").dataset.fase = S.fase; }
   }
+  if(soyHost) pintarListaHost();
   if(!registrado){ return; }
+  if(fuera){
+    $("accion").innerHTML = '<p class="grande">😅 Saliste del juego</p><p>Si fue un error, toca el botón para volver a entrar.</p><button class="btn" id="bVolver">↩ Volver a entrar</button>';
+    $("bVolver").addEventListener("click", () => { fuera = false; claveVista = ""; hola(); });
+    claveVista = "fuera"; return;
+  }
   const j = yo();
   $("quienSoy").textContent = "👤 " + miNombre + (j && j.equipo !== null && j.equipo !== undefined ? " · " + eqNom(j.equipo) : "");
   $("marcador").innerHTML = [0, 1].map(t => '<div class="eq e' + t + (j && j.equipo === t ? " mio" : "") + '"><div class="n">' + esc(eqNom(t)) + '</div><div class="p">' + S.equipos[t].puntos + "</div></div>").join("");
@@ -215,6 +230,17 @@ function pintar(){
   pintarMensaje(); pintarReloj();
 }
 let ultRep = "";
+let claveLista = "";
+function pintarListaHost(){
+  const k = JSON.stringify(S.jugadores) + JSON.stringify(S.equipos.map(e => e.nombre));
+  if(k === claveLista) return; claveLista = k;
+  const filas = S.jugadores.map(x => '<div class="fila-jug"><span class="nm">' + (x.on ? "🟢 " : "⚪ ") + esc(x.nombre) + '</span>' +
+    (x.equipo === 0 || x.equipo === 1 ? '<span class="eqb e' + x.equipo + '">' + esc(eqNom(x.equipo)) + "</span>" : "") +
+    '<button data-cam="' + esc(x.id) + '" title="Cambiar de equipo">⇄</button><button class="x" data-quitar="' + esc(x.id) + '" data-nom="' + esc(x.nombre) + '" title="Quitar">✖</button></div>').join("");
+  $("hostJug").innerHTML = '<h2>👥 Jugadores (' + S.jugadores.length + ')</h2><p style="font-size:14px">🟢 conectado · ⇄ cambiar de equipo · ✖ quitar. Si alguien se sale, solo vuelve a escanear el código y regresa a su mismo equipo.</p>' + (filas || "<p>Todavía no entra nadie</p>");
+  $("hostJug").querySelectorAll("[data-cam]").forEach(b => b.addEventListener("click", () => cmd("cambiarEquipo", { id: b.dataset.cam }, true)));
+  $("hostJug").querySelectorAll("[data-quitar]").forEach(b => b.addEventListener("click", () => { if(confirm("¿Quitar a " + b.dataset.nom + " del juego?")) cmd("quitarJugador", { id: b.dataset.quitar }, true); }));
+}
 function pintarMensaje(){ const m = $("msgExtra"); if(m){ m.textContent = mensajeExtra; m.classList.toggle("oculto", !mensajeExtra); } }
 function pintarReloj(){
   const r = $("relojBar"); if(!r) return;

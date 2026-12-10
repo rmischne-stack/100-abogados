@@ -82,8 +82,19 @@ function agregarJugador(id, nombre){
 }
 function quitarJugador(id){
   if(!S.jugadores[id]) return;
+  const nombre = S.jugadores[id].nombre;
   delete S.jugadores[id];
   S.orden = S.orden.map(l => l.filter(x => x !== id));
+  S.ptr = S.ptr.map((p, t) => S.orden[t].length ? p % S.orden[t].length : 0);
+  // si estaba jugando en ese momento, pasa al siguiente
+  if(S.fase === "juego" && S.r){
+    if(S.r.cara && S.r.cara.jug.indexOf(id) >= 0 && ["presentar", "cara", "caraResp"].indexOf(S.r.etapa) >= 0){ quitarReloj(); nuevaPareja(); }
+    else if(S.r.turno === id && S.r.etapa === "juego"){ quitarReloj(); siguienteTurno(); }
+    else if(S.r.turno === id && S.r.etapa === "robo"){ S.r.turno = siguiente(1 - S.r.control); }
+  }
+  if(S.dr){ S.dr.jug = S.dr.jug.map(x => x === id ? (S.orden[S.dr.equipo].find(y => S.dr.jug.indexOf(y) < 0) || null) : x); }
+  conexiones.forEach(c => { if(c.jugador === id && c.open) try{ c.send({ tipo: "fuera" }); }catch(e){} });
+  anunciar("Salió " + nombre, "Puede volver a entrar escaneando el código", 2500);
 }
 // siguiente jugador del equipo (prefiere los que están conectados)
 function siguiente(t){
@@ -395,7 +406,8 @@ function comando(c, d, quien){
     case "terminar": if(host){ quitarReloj(); S.fase = "fin"; S.r = null; sonido.final(); } break;
     case "reiniciar": if(host){ quitarReloj(); S = estadoNuevo(S); deshacer = null; S.anuncio = null; anunciar("Juego reiniciado 🔄", "Los equipos se quedan igual", 2500); } break;
     case "borrarTodo": if(host){ quitarReloj(); S = estadoNuevo(); deshacer = null; S.equipos[0].nombre = J.equipos[0]; S.equipos[1].nombre = J.equipos[1]; } break;
-    case "quitarJugador": if(host && S.fase === "lobby") quitarJugador(d.id); break;
+    case "quitarJugador": if(host) quitarJugador(d.id); break;
+    case "regresar": if(host) regresar(); break;
     case "cambiarEquipo":
       if(host && S.jugadores[d.id]){
         const j = S.jugadores[d.id], nuevo = j.equipo === 0 ? 1 : 0;
@@ -417,7 +429,20 @@ function comando(c, d, quien){
   }
 }
 function cambio(){ guardar(); pintar(); enviarTodos(); }
-function ejecutar(c, d, quien){ const res = comando(c, d, quien); cambio(); return res; }
+// ---------- "Regresar un paso": guarda cómo estaba todo antes de cada acción ----------
+const historial = [];
+const SE_GUARDAN = ["boton", "responder", "jugamos", "saltar", "siEra", "noEra", "dinero", "drEmpezar", "terminar", "empezar", "sortear", "quitarJugador", "cambiarEquipo", "reiniciar"];
+function regresar(){
+  const h = historial.pop();
+  if(!h){ anunciar("No hay nada que regresar", "", 1800); return; }
+  S = h.s; deshacer = null; tableroDe = null;
+  if(S.reloj && !S.pausa) S.reloj.fin += ahora() - h.t;
+  anunciar("↩ Regresamos un paso", "", 1800);
+}
+function ejecutar(c, d, quien){
+  if(SE_GUARDAN.indexOf(c) >= 0){ historial.push({ s: JSON.parse(JSON.stringify(S)), t: ahora() }); if(historial.length > 20) historial.shift(); }
+  const res = comando(c, d, quien); cambio(); return res;
+}
 
 // ---------- lo que ven los celulares (sin respuestas escondidas) ----------
 function publico(){
@@ -596,7 +621,7 @@ function pintarAnuncio(){
 function pintarLobby(){
   const ids = Object.keys(S.jugadores);
   $("cuantos").textContent = ids.length ? ids.length + (ids.length === 1 ? " persona conectada" : " personas conectadas") : "Todavía no entra nadie";
-  const chip = id => '<span class="chip' + (conectado(id) ? "" : " off") + '">' + esc(S.jugadores[id].nombre) + "</span>";
+  const chip = id => '<span class="chip' + (conectado(id) ? "" : " off") + '" data-id="' + esc(id) + '" title="Clic para quitar">' + esc(S.jugadores[id].nombre) + "</span>";
   if(S.sorteado){
     $("listaJug").innerHTML = [0, 1].map(t => '<div class="col-eq e' + t + '"><h3>' + esc(S.equipos[t].nombre) + " (" + S.orden[t].length + ')</h3><div class="chips">' + S.orden[t].map(chip).join("") + "</div></div>").join("");
   } else {
@@ -773,6 +798,12 @@ document.addEventListener("keydown", e => {
   if(k === "a"){ ejecutar("boton", { t: 0 }, S.r && S.r.cara && S.r.cara.jug[0] ? S.r.cara.jug[0] : "teclado"); return; }
   if(k === "l"){ ejecutar("boton", { t: 1 }, S.r && S.r.cara && S.r.cara.jug[1] ? S.r.cara.jug[1] : "teclado"); return; }
   if(k === " "){ ejecutar("pausa", {}, "pantalla"); e.preventDefault(); return; }
+});
+// clic en un nombre del lobby = quitar a esa persona
+$("listaJug").addEventListener("click", e => {
+  const c = e.target.closest(".chip"); if(!c) return;
+  const id = c.dataset.id; if(!S.jugadores[id]) return;
+  if(confirm("¿Quitar a " + S.jugadores[id].nombre + " del juego? (Puede volver a entrar escaneando)")) ejecutar("quitarJugador", { id }, "pantalla");
 });
 // el botón por teclado necesita saber de qué equipo es "teclado"
 const _equipoDe = equipoDe;
